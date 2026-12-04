@@ -1,0 +1,9 @@
+#!/bin/bash
+step=${1:-5}
+action=${2:-+}
+
+brightnessctl set "${step}%${action}" -q
+current=$(brightnessctl get)
+maximum=$(brightnessctl max)
+pct=$((current * 100 / maximum))
+notify-send -h string:synchronous:brightness -h int:value:"$pct" "Brightness" "${pct}%" -i display-brightness

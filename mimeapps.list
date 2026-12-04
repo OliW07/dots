@@ -1,0 +1,23 @@
+[Default Applications]
+text/plain=nvim.desktop
+text/csv=nvim.desktop
+text/x-python=nvim.desktop
+text/x-shellscript=nvim.desktop
+text/x-c=nvim.desktop
+text/x-csrc=nvim.desktop
+text/x-c++=nvim.desktop
+application/json=nvim.desktop
+text/html=app.zen_browser.zen.desktop
+text/css=nvim.desktop
+text/xml=nvim.desktop
+text/markdown=nvim.desktop
+application/x-yaml=nvim.desktop
+application/toml=nvim.desktop
+application/javascript=nvim.desktop
+application/typescript=nvim.desktop
+inode/directory=org.gnome.Nautilus.desktop
+x-scheme-handler/http=app.zen_browser.zen.desktop
+x-scheme-handler/https=app.zen_browser.zen.desktop
+x-scheme-handler/about=app.zen_browser.zen.desktop
+x-scheme-handler/unknown=app.zen_browser.zen.desktop
+x-scheme-handler/discord=com.discordapp.Discord.desktop

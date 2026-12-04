@@ -1,0 +1,10 @@
+#!/bin/sh
+exec 9>"$XDG_RUNTIME_DIR/hyprlock.lock"
+flock -n 9 || exit 0
+# Single instance hyprlock guard
+if pgrep -u "$(id -u)" -x hyprlock >/dev/null 2>&1; then
+    /usr/bin/logger -t hyprlock-guard "refused to start a second hyprlock; one is already running (if no lock screen is showing, run: pkill -x hyprlock)"
+    exit 0
+fi
+
+exec hyprlock "$@"

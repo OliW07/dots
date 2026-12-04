@@ -1,0 +1,166 @@
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "Woodland"
+sync_color_scheme = true
+
+[keybinds]
+left = ["Left", "Ctrl+h"]
+down = ["Down", "Ctrl+j", "Ctrl+n"]
+up = ["Up", "Ctrl+k", "Ctrl+p"]
+right = ["Right", "Ctrl+l"]
+tab_next = ["Tab"]
+tab_previous = ["Shift+ISO_Left_Tab"]
+validate = ["Return", "KP_Enter"]
+cancel = ["Escape", "Ctrl+bracketleft"]
+
+[theme.templates]
+builtin_ids = ["gtk3", "gtk4"]
+
+[shell]
+font_family = "Noto Sans"
+setup_wizard_enabled = false
+corner_radius_scale = 1.0
+polkit_agent = true
+clipboard_enabled = true
+clipboard_auto_paste = "off"
+show_location = false
+
+[shell.launcher]
+sort_by_usage = false
+layout = "simple"
+categories = false
+compact = true
+show_app_origin_indicator = false
+show_settings_button = false
+show_session_button = false
+width = 640
+search_position = "top"
+show_icons = true
+app_grid = false
+default_view = "recent"
+pinned = ["app.zen_browser.zen", "kitty", "org.gnome.Nautilus", "com.spotify.Client"]
+
+[shell.launcher.providers.panels]
+global = false
+prefix = "pan"
+
+[shell.launcher.dmenu.entry.tools]
+label = "Advanced system tools"
+prefix = "tools"
+global = false
+glyph = "tool"
+command = "printf '%s\\n' 'Volume Control' 'GNOME Settings' 'Network Connections'"
+exec = "case '{selection}' in 'Volume Control') pavucontrol ;; 'GNOME Settings') gnome-control-center ;; 'Network Connections') nm-connection-editor ;; esac"
+
+[shell.panel]
+transparency_mode = "solid"
+border_width = 1.0
+control_center_placement = "attached"
+
+[bar.default]
+font_family = "Cantarell"
+font_weight = 400
+font_scale = 0.95
+position = "top"
+margin_edge = 0
+margin_ends = 0
+thickness = 30
+radius = 0
+concave_edge_corners = false
+reserve_space = true
+background_opacity = 0.90
+shadow = false
+start = ["workspaces", "media"]
+center = ["clock"]
+end = ["volume", "battery", "notifications"]
+widget_spacing = 10
+padding = 14
+
+[osd.kinds]
+media = false
+
+[widget.notifications]
+hide_when_no_unread = false
+
+[widget.media]
+hide_album_art = true
+artist_first = true
+min_length = 80
+max_length = 260
+title_scroll = "on_hover"
+hide_when_no_media = true
+
+[notification]
+width = 360
+max_visible = 3
+position = "top_right"
+offset_y = 12
+offset_x = 12
+background_opacity = 1.0
+
+[widget.workspaces]
+style = "minimal"
+hide_when_empty = true
+pill_scale = 0.85
+empty_color = "surface_variant"
+
+[brightness]
+minimum_brightness = 0.03
+
+[audio]
+enable_sounds = false
+enable_overdrive = false
+
+[desktop_widgets]
+enabled = false
+
+[wallpaper]
+enabled = false
+
+[lockscreen]
+enabled = false
+lock_before_suspend = false
+
+[control_center]
+width = 680
+hidden_tabs = ["weather"]
+show_shortcut_labels = true
+shortcuts = [{type="wifi"}, {type="bluetooth"}, {type="caffeine"}, {type="notification"}, {type="audio"}, {type="session"}]
+
+[[shell.session.actions]]
+action = "command"
+command = '"$HOME/.local/bin/hyprlock-once" --immediate-render --no-fade-in'
+label = "Lock"
+glyph = "lock"
+shortcut = "1"
+
+[[shell.session.actions]]
+action = "command"
+command = '"$HOME/.local/bin/lock-and-suspend"'
+label = "Lock / Sleep"
+glyph = "moon"
+shortcut = "2"
+
+[[shell.session.actions]]
+action = "logout"
+shortcut = "3"
+countdown_seconds = 5
+
+[[shell.session.actions]]
+action = "reboot"
+shortcut = "4"
+countdown_seconds = 5
+
+[[shell.session.actions]]
+action = "shutdown"
+shortcut = "5"
+countdown_seconds = 5
+variant = "destructive"
+
+[[shell.session.actions]]
+action = "command"
+command = '"$HOME/.local/bin/power-mode" menu'
+label = "Power modes"
+glyph = "battery-charging"
+shortcut = "6"

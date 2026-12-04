@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Media
+Comment=Music and playback controls
+Exec=noctalia msg panel-open control-center media
+Icon=multimedia-player
+Keywords=Music;Playback;
+Categories=AudioVideo;

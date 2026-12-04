@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v cliphist >/dev/null; then
+    notify-send "Clipboard history unavailable" "Install the cliphist package to enable Alt+V."
+    exit 1
+fi
+
+selection="$(cliphist list | rofi -dmenu -i -p clipboard)" || exit 0
+[ -n "$selection" ] || exit 0
+printf '%s' "$selection" | cliphist decode | wl-copy

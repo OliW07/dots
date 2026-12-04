@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=System
+Comment=CPU, memory and system monitoring
+Exec=noctalia msg panel-open control-center system
+Icon=utilities-system-monitor
+Keywords=CPU;Memory;Performance;
+Categories=Settings;

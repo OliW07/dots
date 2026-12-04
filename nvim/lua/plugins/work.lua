@@ -1,0 +1,38 @@
+-- Work-machine extras (Wyatt / this laptop). Safe to keep local or push upstream.
+return {
+  {
+    'WhoIsSethDaniel/mason-tool-installer.nvim',
+    cmd = { 'MasonToolsInstall', 'MasonToolsUpdate', 'MasonToolsClean' },
+    dependencies = { 'mason-org/mason.nvim' },
+    opts = {
+      run_on_start = false,
+      ensure_installed = {
+        'lua-language-server',
+        'typescript-language-server',
+        'json-lsp',
+        'yaml-language-server',
+        'html-lsp',
+        'css-lsp',
+        'bash-language-server',
+        'marksman',
+        'clangd',
+        'pyright',
+        'gopls',
+        'tailwindcss-language-server',
+        'biome',
+        'eslint-lsp',
+        'prettier',
+        'stylua',
+        'ruff',
+        'shellcheck',
+        'goimports',
+        'gofumpt',
+        'staticcheck',
+        'selene',
+        'yamllint',
+        'clang-format',
+        'debugpy',
+      },
+    },
+  },
+}

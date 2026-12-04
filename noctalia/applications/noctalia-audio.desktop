@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Audio
+Comment=Volume, speakers, headphones and microphone
+Exec=noctalia msg panel-open control-center audio
+Icon=audio-volume-high
+Keywords=Sound;Volume;Microphone;Speakers;Headphones;
+Categories=Settings;

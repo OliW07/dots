@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Notifications
+Comment=Notification history and do not disturb
+Exec=noctalia msg panel-open control-center notifications
+Icon=preferences-system-notifications
+Keywords=Alerts;DND;
+Categories=Settings;

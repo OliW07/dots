@@ -1,0 +1,22 @@
+#!/bin/bash
+set -uo pipefail
+exec 9>"$XDG_RUNTIME_DIR/lock-and-suspend.lock"
+flock -n 9 || exit 0
+"$HOME/.local/bin/hyprlock-once" --immediate-render --no-fade-in 9>&- &
+for _ in {1..50}; do
+    if hyprctl -j locked | jq -e '.locked == true' >/dev/null; then
+        # Leave time for the wallpaper to paint before initiating suspend.
+        sleep 1
+        # Noctalia caffeine inhibits idle, not sleep; respect it explicitly.
+        if busctl --system --json=short call org.freedesktop.login1 /org/freedesktop/login1 \
+            org.freedesktop.login1.Manager ListInhibitors | jq -e \
+            '.data[0][] | select(.[1] == "noctalia" and .[2] == "Caffeine" and .[3] == "block")' >/dev/null; then
+            exit 0
+        fi
+        systemctl suspend
+        exit $?
+    fi
+    sleep 0.1
+done
+logger -t lock-and-suspend 'Lock was not confirmed; suspend cancelled'
+exit 1

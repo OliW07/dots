@@ -1,0 +1,26 @@
+#!/bin/bash
+step=${1:-5}
+action=${2:-+}
+
+if [ "$action" = "mute" ]; then
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+    muted=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -o "MUTED")
+    if [ -n "$muted" ]; then
+        notify-send -h string:synchronous:volume -h int:value:0 "Volume" "Muted" -i audio-volume-muted
+    else
+        vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{printf "%d", $2 * 100}')
+        notify-send -h string:synchronous:volume -h int:value:"$vol" "Volume" "${vol}%" -i audio-volume-high
+    fi
+else
+    wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ "${step}%${action}"
+    vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{printf "%d", $2 * 100}')
+    if [ "$vol" -eq 0 ]; then
+        notify-send -h string:synchronous:volume -h int:value:0 "Volume" "0%" -i audio-volume-muted
+    elif [ "$vol" -lt 34 ]; then
+        notify-send -h string:synchronous:volume -h int:value:"$vol" "Volume" "${vol}%" -i audio-volume-low
+    elif [ "$vol" -lt 67 ]; then
+        notify-send -h string:synchronous:volume -h int:value:"$vol" "Volume" "${vol}%" -i audio-volume-medium
+    else
+        notify-send -h string:synchronous:volume -h int:value:"$vol" "Volume" "${vol}%" -i audio-volume-high
+    fi
+fi

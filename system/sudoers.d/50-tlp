@@ -1,0 +1,5 @@
+# power-mode waybar button: let oliver toggle TLP power profiles without a
+# password prompt. Install with:
+#   sudo install -o root -g root -m 0440 ~/.config/sudoers.d/50-tlp /etc/sudoers.d/50-tlp
+#   sudo visudo -c
+oliver ALL=(root) NOPASSWD: /usr/bin/tlp performance, /usr/bin/tlp balanced

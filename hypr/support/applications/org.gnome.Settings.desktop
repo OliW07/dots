@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Exec=gnome-control-center
+Icon=org.gnome.Settings
+NoDisplay=true

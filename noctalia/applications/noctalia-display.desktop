@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Display
+Comment=Monitor and brightness controls
+Exec=noctalia msg panel-open control-center monitor
+Icon=video-display
+Keywords=Brightness;Monitor;Screen;
+Categories=Settings;

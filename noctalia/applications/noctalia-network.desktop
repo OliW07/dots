@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Network
+Comment=Wi-Fi, Ethernet and network controls
+Exec=noctalia msg panel-open control-center network
+Icon=network-wireless
+Keywords=WiFi;Wi-Fi;Internet;Ethernet;Connections;
+Categories=Settings;

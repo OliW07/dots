@@ -1,0 +1,1 @@
+- Pending deployment: link user configuration/services, adapt device-specific paths and enable services. Manually verify lock/suspend/resume; live configuration unchanged by this port.

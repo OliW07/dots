@@ -1,0 +1,2 @@
+#allow toggle TLP power profiles without root 
+oliver ALL=(root) NOPASSWD: /usr/bin/tlp performance, /usr/bin/tlp balanced

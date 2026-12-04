@@ -1,0 +1,3 @@
+#!/bin/sh
+# Pre-suspend hook for hypridle (before_sleep_cmd).
+"$HOME/.local/bin/hyprlock-once" --immediate-render --no-fade-in &

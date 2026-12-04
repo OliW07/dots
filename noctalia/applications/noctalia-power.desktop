@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Power
+Comment=Battery and power information
+Exec=noctalia msg panel-open control-center power
+Icon=battery
+Keywords=Battery;Energy;
+Categories=Settings;

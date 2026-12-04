@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Network Connections
+Comment=Edit network connections
+Exec=nm-connection-editor
+Icon=nm-connection-editor
+Terminal=false
+Type=Application
+NoDisplay=true
+Categories=Network;Settings;
+Keywords=Network;Connection;VPN;WiFi;Ethernet;

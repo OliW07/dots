@@ -1,0 +1,179 @@
+#!/usr/bin/env bash
+# power-mode -- power tools behind the waybar "power" button.
+#
+# Subcommands:
+#   status                      emit the waybar JSON for custom/power
+#   menu                        rofi menu; toggles caffeinate / performance
+#   caffeinate on|off|toggle    stay awake + screen always on
+#   performance on|off|toggle   TLP performance / balanced profile
+#   auto / watch                retired compatibility commands (no-op)
+#
+# Caffeinate holds a logind idle+sleep inhibitor, so the screen neither locks
+# nor blanks and the machine will not suspend. hypridle's ignore_systemd_inhibit
+# defaults to false, so it already skips its idle timer (the 300s lock) while a
+# systemd idle inhibitor is held -- there is no need to touch hypridle.service.
+# Do NOT stop that service: systemd kills the whole service cgroup, which
+# includes any hyprlock hypridle spawned for the idle or pre-suspend lock.
+#
+# State lives in $XDG_RUNTIME_DIR/power-mode, so it survives the waybar restarts
+# that hypr-bar does on monitor changes, but not a logout. Caffeinate is manual
+# and AC plug/unplug does not change it.
+#
+# Performance mode shells out to `sudo -n tlp performance|balanced`; install the
+# matching NOPASSWD rule (see ~/.config/sudoers.d/50-tlp) or the toggle reports
+# that it needs privileges.
+set -uo pipefail
+
+state_dir="${XDG_RUNTIME_DIR:-/tmp}/power-mode"
+mkdir -p "$state_dir"
+caf_pid="$state_dir/caffeinate.pid"
+caf_flag="$state_dir/caffeinate.on"
+perf_flag="$state_dir/performance.on"
+
+notify() { # title, body
+    notify-send -h string:synchronous:power -a power-mode "$1" "$2" >/dev/null 2>&1
+}
+
+ac_online() {
+    local p
+    for p in /sys/class/power_supply/*; do
+        [ -r "$p/type" ] || continue
+        if [ "$(cat "$p/type" 2>/dev/null)" = "Mains" ]; then
+            cat "$p/online" 2>/dev/null
+            return
+        fi
+    done
+    echo 0
+}
+
+caf_running() {
+    [ -f "$caf_pid" ] || return 1
+    kill -0 "$(cat "$caf_pid" 2>/dev/null)" 2>/dev/null
+}
+
+caffeinate_on() {
+    if ! caf_running; then
+        # logind idle inhibitor -> hypridle skips its idle lock; sleep inhibitor
+        # -> no suspend. Neither touches hypridle.service (see the note above).
+        systemd-inhibit --what=idle:sleep --who=power-mode \
+            --why="caffeinate: stay awake" sleep infinity >/dev/null 2>&1 &
+        echo $! >"$caf_pid"
+    fi
+    touch "$caf_flag"
+}
+
+caffeinate_off() {
+    if [ -f "$caf_pid" ]; then
+        local pid
+        pid=$(cat "$caf_pid" 2>/dev/null)
+        if [ -n "$pid" ]; then
+            # systemd-inhibit runs the command as a child; take both down
+            pkill -TERM -P "$pid" >/dev/null 2>&1
+            kill -TERM "$pid" >/dev/null 2>&1
+        fi
+        rm -f "$caf_pid"
+    fi
+    rm -f "$caf_flag"
+}
+
+perf_on() {
+    if sudo -n /usr/bin/tlp performance; then
+        touch "$perf_flag"
+        notify "Performance mode" "on"
+    else
+        notify "Performance mode" "needs the NOPASSWD tlp rule"
+        return 1
+    fi
+}
+
+perf_off() {
+    if sudo -n /usr/bin/tlp balanced; then
+        rm -f "$perf_flag"
+        notify "Performance mode" "off (balanced)"
+    else
+        notify "Performance mode" "needs the NOPASSWD tlp rule"
+        return 1
+    fi
+}
+
+toggle_caffeinate() {
+    if caf_running; then
+        caffeinate_off
+        notify "Caffeinate" "off"
+    else
+        caffeinate_on
+        notify "Caffeinate" "on - staying awake, screen always on"
+    fi
+}
+
+toggle_performance() {
+    if [ -f "$perf_flag" ]; then
+        perf_off
+    else
+        perf_on
+    fi
+}
+
+auto() {
+    # Legacy entry point: AC state must never override a manual choice.
+    return 0
+}
+
+status() {
+    local caf=off perf=off text class
+    caf_running && caf=on
+    [ -f "$perf_flag" ] && perf=on
+
+    # pango markup uses single quotes so the JSON stays valid
+    text=$'<span foreground=\x27#8a8a8a\x27>\uf011</span>'                # power
+    [ "$caf" = on ] && text+=$' <span foreground=\x27#f5c451\x27>\uf0f4</span>'  # coffee
+    [ "$perf" = on ] && text+=$' <span foreground=\x27#ff5f5f\x27>\uf135</span>' # rocket
+
+    class=""
+    [ "$caf" = on ] && class="caffeinate"
+    [ "$perf" = on ] && class="${class:+$class }performance"
+
+    printf '{"text":"%s","tooltip":"Caffeinate: %s\\nPerformance mode: %s\\nClick for options","class":"%s"}' \
+        "$text" "$caf" "$perf" "$class"
+}
+
+menu() {
+    local choice
+    choice=$(printf '%s\n' 'Toggle Caffeine' 'Performance' 'Balanced' \
+        | noctalia dmenu -p "Power modes") || return 0
+    case "$choice" in
+        'Toggle Caffeine') noctalia msg caffeine-toggle ;;
+        'Performance') perf_on ;;
+        'Balanced') perf_off ;;
+    esac
+}
+
+watch() {
+    # Retired: retained as a harmless entry point for older startup configs.
+    return 0
+}
+
+case "${1:-status}" in
+    status) status ;;
+    menu) menu ;;
+    auto) auto ;;
+    watch) watch ;;
+    caffeinate)
+        case "${2:-toggle}" in
+            on) caffeinate_on ;;
+            off) caffeinate_off ;;
+            *) toggle_caffeinate ;;
+        esac
+        ;;
+    performance)
+        case "${2:-toggle}" in
+            on) perf_on ;;
+            off) perf_off ;;
+            *) toggle_performance ;;
+        esac
+        ;;
+    *)
+        echo "usage: power-mode {status|menu|auto|watch|caffeinate|performance} [on|off|toggle]" >&2
+        exit 2
+        ;;
+esac

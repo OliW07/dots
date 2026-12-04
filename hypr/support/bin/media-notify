@@ -1,0 +1,18 @@
+#!/bin/bash
+case "$1" in
+    next) playerctl next ;;
+    prev) playerctl previous ;;
+    play-pause) playerctl play-pause ;;
+esac
+
+sleep 0.2
+
+title=$(playerctl metadata title 2>/dev/null)
+artist=$(playerctl metadata artist 2>/dev/null)
+status=$(playerctl status 2>/dev/null)
+
+if [ -n "$title" ]; then
+    icon="audio-x-generic"
+    [ "$status" = "Playing" ] && icon="media-playback-playing" || icon="media-playback-paused"
+    notify-send -h string:synchronous:media "$title" "${artist:-}" -i "$icon"
+fi

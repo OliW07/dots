@@ -1,0 +1,14 @@
+format = "$directory$character"
+
+[directory]
+style = "fg:#d7a168"
+truncation_length = 2
+truncate_to_repo = false
+
+[git_branch]
+style = "fg:#a09080"
+format = "[$symbol$branch]($style)"
+
+[character]
+success_symbol = "[❯](fg:#d7a168)"
+error_symbol = "[❯](fg:#b46a4a)"

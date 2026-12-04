@@ -1,0 +1,17 @@
+#!/bin/bash
+shopt -s nullglob
+lid_states=(/proc/acpi/button/lid/*/state)
+if [[ ! -r "${lid_states[0]}" ]]; then
+    echo "lid-watcher: no readable ACPI lid state in /proc/acpi/button/lid" >&2
+    exit 1
+fi
+read -r _ last_state < "${lid_states[0]}" || exit 1
+
+while true; do
+    read -r _ state < "${lid_states[0]}" || exit 1
+    if [ "$state" = "closed" ] && [ "$last_state" != "closed" ]; then
+        "$HOME/.local/bin/lock-and-suspend"
+    fi
+    last_state="$state"
+    sleep 1
+done

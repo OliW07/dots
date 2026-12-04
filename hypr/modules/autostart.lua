@@ -1,0 +1,5 @@
+hl.on("hyprland.start", function()
+    hl.exec_cmd("dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP HYPRLAND_INSTANCE_SIGNATURE TERMINAL && systemctl --user start graphical-session.target noctalia.service xdg-desktop-portal.service xdg-desktop-portal-hyprland.service")
+    hl.exec_cmd("hyprpaper &")
+    hl.exec_cmd("nautilus --daemon &")
+end)

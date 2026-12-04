@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Bluetooth
+Comment=Bluetooth devices and connections
+Exec=noctalia msg panel-open control-center bluetooth
+Icon=bluetooth
+Keywords=Headphones;Pairing;Devices;
+Categories=Settings;

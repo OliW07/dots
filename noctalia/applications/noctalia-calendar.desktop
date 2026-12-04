@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Calendar
+Comment=Synced calendars and upcoming events
+Exec=noctalia msg panel-open control-center calendar
+Icon=office-calendar
+Keywords=Calendar;Agenda;Events;Google;Meetings;
+Categories=Office;

@@ -1,0 +1,13 @@
+[Unit]
+Description=Lid close lock+suspend watcher
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/lid-watcher
+Restart=always
+
+[Install]
+WantedBy=graphical-session.target
