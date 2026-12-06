@@ -1,7 +1,7 @@
 # macOS tools
 terminal-notifier
 felixkratz/formulae/borders
-asmvik/formulae/skhd
+koekeishiya/formulae/skhd
 
 # Dev tools with Homebrew names
 fd
