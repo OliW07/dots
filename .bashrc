@@ -11,20 +11,22 @@ if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
 fi
 export PATH
 
-# Sick setup script duude
-if [ -d ~/.bashrc.d ]; then
-    for rc in ~/.bashrc.d/*; do
-        if [ -f "$rc" ]; then
-            . "$rc"
-        fi
-    done
-fi
+# Universal OS scripts
+for rc in "$HOME/.config/dots/.bashrc.d/"*; do
+    if [ -f "$rc" ]; then
+        . "$rc"
+    fi
+done
 unset rc
 
-export PATH="$HOME/.opencode/bin:$PATH"
-
-# Steam Wayland compatibility
-export SDL_VIDEODRIVER='wayland,x11'
+case "$OSTYPE" in
+    darwin*)
+        . "$HOME/.config/dots/platform/darwin/.bashrc"
+    ;;
+    linux*)
+        . "$HOME/.config/dots/platform/linux/.bashrc"
+    ;;
+esac
 
 export EDITOR="nvim"
 export VISUAL="nvim"

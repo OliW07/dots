@@ -1,11 +1,5 @@
 #!/bin/sh
 
-# Open a local file in Zen browser
-open() {
-    setsid flatpak run app.zen_browser.zen "file://$PWD/$1" </dev/null >/dev/null 2>&1 &
-    disown
-}
-
 zmv() {
     local file="$1"
     local targetPath="$2"
@@ -30,5 +24,5 @@ zmv() {
 }
 
 remind() {
-    notify-send "Terminal task completed" "You can now continue working"
+    os-notify "Terminal task completed" "You can now continue working"
 }

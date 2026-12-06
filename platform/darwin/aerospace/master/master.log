@@ -1,0 +1,64 @@
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:25:46,002 INFO Arranged a: master=30131 windows=[30131]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:25:46,047 INFO Arranged e: master=40019 windows=[40019]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:25:46,095 INFO Arranged g: master=11317 windows=[11317]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:26:02,972 INFO Arranged a: master=30131 windows=[30131, 40019, 11317]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:26:04,865 INFO Arranged a: master=30131 windows=[30131, 11317]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:26:08,195 INFO Arranged a: master=30131 windows=[30131]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:28:52,880 INFO Arranged e: master=40048 windows=[40048]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:28:54,702 INFO Arranged e: master=40048 windows=[40048, 40063]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:28:55,759 INFO Arranged e: master=40048 windows=[40048, 40063, 40078]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:28:57,770 INFO Arranged e: master=40048 windows=[40048, 40063, 40078, 40093]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:28:59,641 INFO Arranged e: master=40048 windows=[40048, 40063, 40078]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:29:00,594 INFO Arranged e: master=40048 windows=[40048, 40078]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:29:01,521 INFO Arranged e: master=40048 windows=[40048]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:29:02,463 INFO Arranged e: master=40048 windows=[40048, 40111]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:29:03,556 INFO Arranged e: master=40048 windows=[40048, 40111, 40126]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:29:04,572 INFO Arranged e: master=40048 windows=[40048, 40111]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:29:05,662 INFO Arranged e: master=40048 windows=[40048, 40111, 40142]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:29:07,741 INFO Arranged e: master=40048 windows=[40048, 40111, 40142, 40157]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:29:09,986 INFO Arranged e: master=40048 windows=[40048, 40111, 40142, 40157, 40172]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+Invalid <window-id> 40142 passed to --window-id
+2026-10-06 08:29:12,614 ERROR Master layout update failed; retrying in two seconds
+Traceback (most recent call last):
+  File "/Users/oliver/.config/aerospace/master/master.py", line 68, in main
+    arrange(ws, order, widths[group['monitor'] - 1])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/oliver/.config/aerospace/master/master.py", line 36, in arrange
+    run('move', '--window-id', wid, '--boundaries', 'workspace', '--boundaries-action', 'stop', 'left')
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/oliver/.config/aerospace/master/master.py", line 15, in run
+    return subprocess.check_output([AERO, *map(str, args)], text=True, timeout=5).strip()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/opt/homebrew/bin/aerospace', 'move', '--window-id', '40142', '--boundaries', 'workspace', '--boundaries-action', 'stop', 'left']' returned non-zero exit status 2.
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:29:15,683 INFO Arranged e: master=40048 windows=[40048, 40157]
+Already in the requested h_tiles mode. Tip: use --fail-if-noop to exit with non-zero exit code
+2026-10-06 08:29:49,526 INFO Arranged a: master=30131 windows=[30131, 40181]

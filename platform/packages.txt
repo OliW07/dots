@@ -1,0 +1,23 @@
+# Same package names on Fedora and macOS
+bash
+btop
+zoxide
+starship
+git
+gh
+jq
+
+# Dev tools
+neovim
+ripgrep
+curl
+unzip
+gzip
+gcc
+make
+cmake
+lldb
+rust
+rust-analyzer
+cppcheck
+yamllint
