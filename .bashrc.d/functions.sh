@@ -28,3 +28,7 @@ zmv() {
     fi
 
 }
+
+remind() {
+    notify-send "Terminal task completed" "You can now continue working"
+}
