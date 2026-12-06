@@ -2,16 +2,21 @@ Welcome to my personal, highly overcomplicated configuration system for my dot f
 
 I like to keep all my app configurations and custom scripts / workflows in one place, so switching between new devices is a smooth experience. So here you are!
 
-## Install user symlinks
+## Setup
 
 ```sh
-python3 setup.py          # preview DNF installation and symlinks
-python3 setup.py --apply  # install packages, then replace destinations without backups
+python3 setup.py                       # preview packages, symlinks, and services
+python3 setup.py --deps-only --apply   # install dependencies only
+python3 setup.py --apply               # install packages and create config symlinks
 ```
 
-Applying deletes existing destination files/directories without backups. Preview first.
+`platform/packages.txt` lists packages with the same install name in Homebrew and DNF. Use
+`platform/darwin/packages.txt` or `platform/linux/packages.txt` for OS-specific names and tools.
+Homebrew resolves both formula and cask names from the macOS list.
 
-Fedora dependencies are listed in `packages.txt`. DNF must already have repositories
-providing Hyprland and Noctalia configured (this device uses the
-`sdegler/hyprland` COPR).
-Package installation must succeed before any links are replaced.
+macOS setup uses Homebrew. Fedora setup uses DNF and needs
+repositories that provide Hyprland and Noctalia, such as the `sdegler/hyprland` COPR for Hyprland.
+
+Full setup creates symlinks on both platforms after package installation succeeds. On Fedora it
+also enables user services. Back up existing configs before running full setup. It replaces
+existing files and directories at the link destinations.

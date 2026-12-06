@@ -1,0 +1,84 @@
+# Alt is the macOS Option key. Letter shortcuts select numbered workspaces.
+# arst = L1-L4 (left), neio = R1-R4 (right), gm = B1-B2 (built-in).
+config-version = 2
+start-at-login = true
+auto-reload-config = true
+persistent-workspaces = ['L1', 'L2', 'L3', 'L4', 'R1', 'R2', 'R3', 'R4', 'B1', 'B2']
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'horizontal'
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# Small gaps leave room for the focused-window border.
+[gaps]
+inner.horizontal = 6
+inner.vertical = 6
+outer.left = 4
+outer.right = 4
+outer.top = 4
+outer.bottom = 4
+
+[workspace-to-monitor-force-assignment]
+# External display names are distinguished by macOS. Fall back to laptop undocked.
+L1 = ['^S34C65xU \(1\)$', 'built-in']
+L2 = ['^S34C65xU \(1\)$', 'built-in']
+L3 = ['^S34C65xU \(1\)$', 'built-in']
+L4 = ['^S34C65xU \(1\)$', 'built-in']
+R1 = ['^S34C65xU \(2\)$', 'built-in']
+R2 = ['^S34C65xU \(2\)$', 'built-in']
+R3 = ['^S34C65xU \(2\)$', 'built-in']
+R4 = ['^S34C65xU \(2\)$', 'built-in']
+B1 = 'built-in'
+B2 = 'built-in'
+
+[mode.main.binding]
+# Focus an already visible workspace, or show it on its assigned monitor.
+alt-a = 'workspace L1'
+alt-r = 'workspace L2'
+alt-s = 'workspace L3'
+alt-t = 'workspace L4'
+alt-n = 'workspace R1'
+alt-e = 'workspace R2'
+alt-i = 'workspace R3'
+alt-o = 'workspace R4'
+alt-g = 'workspace B1'
+alt-m = 'workspace B2'
+
+# Send the focused window without following it.
+alt-shift-a = 'move-node-to-workspace L1'
+alt-shift-r = 'move-node-to-workspace L2'
+alt-shift-s = 'move-node-to-workspace L3'
+alt-shift-t = 'move-node-to-workspace L4'
+alt-shift-n = 'move-node-to-workspace R1'
+alt-shift-e = 'move-node-to-workspace R2'
+alt-shift-i = 'move-node-to-workspace R3'
+alt-shift-o = 'move-node-to-workspace R4'
+alt-shift-g = 'move-node-to-workspace B1'
+alt-shift-m = 'move-node-to-workspace B2'
+
+
+# Fullscreen stays within the AeroSpace workspace.
+alt-f = 'fullscreen'
+# Option+Backspace opens Spotlight in macOS.
+alt-space = 'layout floating tiling'
+alt-slash = 'layout tiles horizontal vertical'
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+
+# Close the focused window; launch a separate Ghostty instance.
+# Ghostty quits its own instance after its last window closes.
+alt-c = 'close'
+alt-q = 'exec-and-forget open -na Ghostty'
+alt-shift-q = 'exec-and-forget /Users/oliver/.config/ghostty/scripts/new-instance-here.py'
+
+# Focus windows in the current workspace only, stopping at its edges.
+ctrl-h = 'focus --boundaries workspace --boundaries-action stop left'
+ctrl-j = 'focus --boundaries workspace --boundaries-action stop down'
+ctrl-k = 'focus --boundaries workspace --boundaries-action stop up'
+# Ctrl+L is reserved for application shortcuts; use Alt+L to focus right.
+
+# H/L focus left/right across monitors. K/J focus the previous/next monitor.
+# Monitor order: left external, right external, laptop. Stop at either end.
+alt-h = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop left'
+alt-j = 'focus-monitor next'
+alt-k = 'focus-monitor prev'
+alt-l = 'focus --boundaries all-monitors-outer-frame --boundaries-action stop right'

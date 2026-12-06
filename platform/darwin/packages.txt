@@ -1,0 +1,22 @@
+# macOS tools
+terminal-notifier
+felixkratz/formulae/borders
+asmvik/formulae/skhd
+
+# Dev tools with Homebrew names
+fd
+ninja
+llvm
+python
+go
+shellcheck
+ruff
+direnv
+# fnm manages the Node version from .nvmrc.
+fnm
+
+# macOS apps and fonts
+nikitabobko/tap/aerospace
+kitty
+zen
+font-jetbrains-mono-nerd-font

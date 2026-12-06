@@ -1,0 +1,2 @@
+#!/bin/sh
+/opt/homebrew/bin/borders style=round order=below width=6.0 hidpi=on ax_focus=off active_color=0xffaab594 inactive_color=0x00000000
