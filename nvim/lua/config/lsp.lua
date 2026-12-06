@@ -118,6 +118,9 @@ function M.setup()
     end
     vim.lsp.config('clangd', {
       cmd = cmd,
+      on_attach = function(client, bufnr)
+        require('clangd-preamble').attach(client, bufnr)
+      end,
       -- Only used when clangd cannot find a compilation command for a file.
       init_options = { fallbackFlags = { '-std=c++23' } },
     })
