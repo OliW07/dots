@@ -51,8 +51,10 @@ Leader is **Space**. Which-key shows groups as you type.
 - In C/C++ sources, headers, and CMake files, `Space r` offers **Build**, **Run**,
   and **Debug** for the CMake project. Choose a target when prompted.
 - CMake: `cc` or `cg` configure, `cb` build, `cr` run, `cd` debug, `ct` build type,
-  `cs` build target, `cl` launch target, `cT` tests. These use cmake-tools exclusively
-  and set the tab cwd to the source root. Nested CMakeLists files share their
+  `cs` build target, `cl` launch target, `cT` tests. Without a CMake project, configure,
+  build, and run save the current C/C++ source, compile it with `g++ -std=c++23`
+  into Neovim's temporary directory, and run it on success in an interactive terminal.
+  In a project, the shortcuts use cmake-tools and set the tab cwd to the source root. Nested CMakeLists files share their
   parent build. A preset or an explicit project directory (`:tcd` or
   `:CMakeSelectCwd`) can select an independent build. Builds save modified
   files within that project. F5 remains general DAP.

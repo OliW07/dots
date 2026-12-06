@@ -95,27 +95,6 @@ local function cmake_root()
   return root
 end
 
-function M.cmake(command)
-  local root = cmake_root()
-  if not root then
-    return vim.notify('No CMakeLists.txt found', vim.log.levels.WARN)
-  end
-  if vim.fn.getcwd() ~= root then
-    vim.cmd.tcd(vim.fn.fnameescape(root))
-  end
-  local cmake = require 'cmake-tools'
-  if (command == 'CMakeRun' or command == 'CMakeDebug') and not cmake.get_build_targets():is_ok() then
-    -- Configure first. The pinned runner stops after generating its first code model.
-    cmake.generate({ bang = false, fargs = {} }, function(result)
-      if result:is_ok() and cmake.get_config().cwd == root then
-        vim.cmd(command)
-      end
-    end)
-  else
-    vim.cmd(command)
-  end
-end
-
 local function open_run_terminal()
   local tab = vim.api.nvim_get_current_tabpage()
   for old_buf, run in pairs(run_terminals) do
@@ -136,6 +115,61 @@ local function open_run_terminal()
     end
   end
   vim.cmd 'botright 12new'
+end
+
+local function run_in_terminal(cmd, cwd)
+  open_run_terminal()
+  local terminal = vim.api.nvim_get_current_buf()
+  local run = { tab = vim.api.nvim_get_current_tabpage(), exited = false }
+  run_terminals[terminal] = run
+  vim.api.nvim_create_autocmd('TermClose', {
+    buffer = terminal,
+    once = true,
+    callback = function()
+      run.exited = true
+      vim.schedule(function()
+        if vim.api.nvim_get_current_buf() == terminal then
+          vim.cmd.stopinsert()
+        end
+      end)
+    end,
+  })
+  if vim.fn.jobstart(cmd, { term = true, cwd = cwd }) > 0 then
+    vim.cmd.startinsert()
+  else
+    run_terminals[terminal] = nil
+    vim.cmd.bwipeout()
+    vim.notify('Could not start ' .. cmd[1], vim.log.levels.ERROR)
+  end
+end
+
+function M.cmake(command)
+  local root = cmake_root()
+  if not root then
+    local file = vim.api.nvim_buf_get_name(0)
+    local standalone = vim.bo.buftype == '' and file ~= '' and (vim.bo.filetype == 'c' or vim.bo.filetype == 'cpp')
+    if standalone and (command == 'CMakeGenerate' or command == 'CMakeBuild' or command == 'CMakeRun') then
+      vim.cmd.update()
+      return run_in_terminal({
+        'sh', '-c', 'g++ -std=c++23 "$1" -o "$2" && exec "$2"', 'compile-and-run', file, vim.fn.tempname(),
+      }, vim.fs.dirname(file))
+    end
+    return vim.notify('No CMakeLists.txt found', vim.log.levels.WARN)
+  end
+  if vim.fn.getcwd() ~= root then
+    vim.cmd.tcd(vim.fn.fnameescape(root))
+  end
+  local cmake = require 'cmake-tools'
+  if (command == 'CMakeRun' or command == 'CMakeDebug') and not cmake.get_build_targets():is_ok() then
+    -- Configure first. The pinned runner stops after generating its first code model.
+    cmake.generate({ bang = false, fargs = {} }, function(result)
+      if result:is_ok() and cmake.get_config().cwd == root then
+        vim.cmd(command)
+      end
+    end)
+  else
+    vim.cmd(command)
+  end
 end
 
 function M.file_action()
@@ -161,22 +195,7 @@ function M.file_action()
     if action == 'Debug' then
       require('dap').run(launch)
     else
-      open_run_terminal()
-      local terminal = vim.api.nvim_get_current_buf()
-      local run = { tab = vim.api.nvim_get_current_tabpage(), exited = false }
-      run_terminals[terminal] = run
-      vim.api.nvim_create_autocmd('TermClose', {
-        buffer = terminal,
-        once = true,
-        callback = function() run.exited = true end,
-      })
-      if vim.fn.jobstart({ launch.pythonPath, file }, { term = true, cwd = launch.cwd }) > 0 then
-        vim.cmd.startinsert()
-      else
-        run_terminals[terminal] = nil
-        vim.cmd.bwipeout()
-        vim.notify('Could not start ' .. launch.pythonPath, vim.log.levels.ERROR)
-      end
+      run_in_terminal({ launch.pythonPath, file }, launch.cwd)
     end
   end)
 end
