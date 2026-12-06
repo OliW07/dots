@@ -1,24 +1,5 @@
 return {
   {
-    'lewis6991/gitsigns.nvim',
-    event = { 'BufReadPre', 'BufNewFile' },
-    opts = {
-      signs = {
-        add = { text = '+' },
-        change = { text = '~' },
-        delete = { text = '_' },
-        topdelete = { text = '-' },
-        changedelete = { text = '~' },
-        untracked = { text = '?' },
-      },
-      current_line_blame = true,
-      current_line_blame_opts = {
-        virt_text_pos = 'eol',
-      },
-    },
-  },
-
-  {
     'tpope/vim-fugitive',
     cmd = { 'G', 'Git', 'Gdiffsplit', 'Gread', 'Gwrite', 'Gstatus', 'Glog', 'Gblame' },
   },
