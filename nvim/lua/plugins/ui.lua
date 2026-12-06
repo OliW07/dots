@@ -13,8 +13,9 @@ return {
       {
         'nvim-telescope/telescope-fzf-native.nvim',
         build = vim.fn.executable 'cmake' == 1
-            and { 'cmake -S . -B build -DCMAKE_BUILD_TYPE=Release', 'cmake --build build --config Release --target install' }
-          or 'make',
+            and { 'cmake -S . -B build -DCMAKE_BUILD_TYPE=Release',
+              'cmake --build build --config Release --target install' }
+            or 'make',
         cond = function()
           return vim.fn.executable 'cmake' == 1 or vim.fn.executable 'make' == 1
         end,
@@ -56,7 +57,9 @@ return {
       }
       local ok, err = pcall(require('telescope').load_extension, 'fzf')
       if not ok then
-        vim.notify_once('Telescope native sorter unavailable. Check :Lazy build telescope-fzf-native.nvim. ' .. tostring(err), vim.log.levels.WARN)
+        vim.notify_once(
+          'Telescope native sorter unavailable. Check :Lazy build telescope-fzf-native.nvim. ' .. tostring(err),
+          vim.log.levels.WARN)
       end
       pcall(require('telescope').load_extension, 'ui-select')
     end,
@@ -79,7 +82,7 @@ return {
         { '<leader>?', '<cmd>help index<CR>', desc = 'Full built-in command index' },
         { '<leader>f', group = 'Find' },
         { '<leader>t', group = 'Toggle' },
-        { '<leader>h', group = 'Git hunk', mode = { 'n', 'v' } },
+        { '<leader>h', group = 'Git hunk',    mode = { 'n', 'v' } },
         { '<leader>g', group = 'Git' },
       },
     },
@@ -161,13 +164,13 @@ return {
         callback = function()
           vim.schedule(function()
             if
-              not stdin
-              and vim.fn.argc() == 0
-              and vim.bo.buftype == ''
-              and not vim.bo.modified
-              and vim.api.nvim_buf_get_name(0) == ''
-              and vim.api.nvim_buf_line_count(0) == 1
-              and vim.api.nvim_buf_get_lines(0, 0, 1, false)[1] == ''
+                not stdin
+                and vim.fn.argc() == 0
+                and vim.bo.buftype == ''
+                and not vim.bo.modified
+                and vim.api.nvim_buf_get_name(0) == ''
+                and vim.api.nvim_buf_line_count(0) == 1
+                and vim.api.nvim_buf_get_lines(0, 0, 1, false)[1] == ''
             then
               require('oil').open()
             end
@@ -181,7 +184,7 @@ return {
     'sindrets/diffview.nvim',
     cmd = { 'DiffviewOpen', 'DiffviewClose', 'DiffviewFileHistory' },
     keys = {
-      { '<leader>gd', '<Cmd>DiffviewOpen<CR>', desc = 'Diff view' },
+      { '<leader>gd', '<Cmd>DiffviewOpen<CR>',        desc = 'Diff view' },
       { '<leader>gh', '<Cmd>DiffviewFileHistory<CR>', desc = 'File history' },
     },
     opts = function()
@@ -200,11 +203,11 @@ return {
         keymaps = {
           -- L is <S-l>, which we use to move focus to the right window.
           file_panel = {
-            { 'n', 'L', false },
+            { 'n', 'L',  false },
             { 'n', 'gL', actions.open_commit_log, { desc = 'Open the commit log panel' } },
           },
           file_history_panel = {
-            { 'n', 'L', false },
+            { 'n', 'L',  false },
             { 'n', 'gL', actions.open_commit_log, { desc = 'Show commit details' } },
           },
         },
@@ -228,8 +231,37 @@ return {
       close_on_exit = true,
     },
     keys = {
-      { '<C-\\>', '<Cmd>ToggleTerm<CR>', desc = 'Toggle terminal' },
+      { '<C-\\>',     '<Cmd>ToggleTerm<CR>', desc = 'Toggle terminal' },
       { '<leader>tt', '<Cmd>ToggleTerm<CR>', desc = 'Toggle terminal' },
     },
+  },
+  {
+    'ThePrimeagen/harpoon',
+    branch = 'harpoon2',
+    dependencies = { 'nvim-lua/plenary.nvim' },
+    config = function()
+      local harpoon = require 'harpoon'
+      harpoon:setup()
+
+      vim.keymap.set('n', '<leader>ha', function() harpoon:list():add() end, { desc = 'Add file to Harpoon' })
+      vim.keymap.set('n', '<leader>hr', function() harpoon:list():remove() end, { desc = 'Remove current file from Harpoon' })
+      vim.keymap.set('n', '<leader>hf', function()
+        local list = harpoon:list()
+        local slots = {}
+        for slot = 1, list:length() do
+          if list:get(slot) then
+            table.insert(slots, slot)
+          end
+        end
+
+        require 'telescope' -- Load the configured Telescope picker for vim.ui.select.
+        vim.ui.select(slots, {
+          prompt = 'Harpoon files',
+          format_item = function(slot) return list:get(slot).value end,
+        }, function(slot)
+          if slot then list:select(slot) end
+        end)
+      end, { desc = 'Find Harpoon file' })
+    end,
   },
 }

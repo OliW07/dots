@@ -77,8 +77,6 @@ end, { desc = 'Resume last search' })
 vim.keymap.set('n', '<leader>fc', function()
   require('telescope.builtin').colorscheme()
 end, { desc = 'Find colorschemes' })
-vim.keymap.set('n', '<leader>fh')
-
 
 vim.keymap.set('n', '<leader>gb', function()
   require('gitsigns').blame_line()
