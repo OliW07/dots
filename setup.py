@@ -20,6 +20,7 @@ packages = [
 # Explicit mappings avoid installing archived alternatives under hypr/support.
 links = {
     ".bashrc": ".bashrc",
+    ".clang-format": ".clang-format",
     ".gitconfig": ".gitconfig",
     "kitty.conf": ".config/kitty/kitty.conf",
     "btop.conf": ".config/btop/btop.conf",
