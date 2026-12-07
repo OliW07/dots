@@ -1,7 +1,6 @@
 # macOS tools
 terminal-notifier
 felixkratz/formulae/borders
-koekeishiya/formulae/skhd
 
 # Dev tools with Homebrew names
 fd
@@ -17,6 +16,6 @@ fnm
 
 # macOS apps and fonts
 nikitabobko/tap/aerospace
-kitty
+ghostty
 zen
 font-jetbrains-mono-nerd-font

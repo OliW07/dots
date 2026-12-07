@@ -64,11 +64,11 @@ alt-slash = 'layout tiles horizontal vertical'
 alt-minus = 'resize smart -50'
 alt-equal = 'resize smart +50'
 
-# Close the focused window; launch a separate Ghostty instance.
-# Ghostty quits its own instance after its last window closes.
+# Open a separate Ghostty process and exit it when its last window closes.
 alt-c = 'close'
-alt-q = 'exec-and-forget open -na Ghostty'
-alt-shift-q = 'exec-and-forget /Users/oliver/.config/ghostty/scripts/new-instance-here.py'
+alt-q = 'exec-and-forget /usr/bin/open -na Ghostty --args --quit-after-last-window-closed=true'
+alt-shift-q = 'exec-and-forget "$HOME/.config/ghostty/scripts/new-instance-here.py"'
+alt-b = 'exec-and-forget /usr/bin/open -na Ghostty --args -e /usr/bin/env TERM=xterm-256color /opt/homebrew/bin/btop'
 
 # Focus windows in the current workspace only, stopping at its edges.
 ctrl-h = 'focus --boundaries workspace --boundaries-action stop left'
