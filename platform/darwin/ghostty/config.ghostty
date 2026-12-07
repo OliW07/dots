@@ -1,6 +1,7 @@
 theme = Warm Earth
 background-opacity = 0.7
 font-size = 18
+command = /opt/homebrew/bin/bash
 
 # Give the text room to breathe.
 window-padding-x = 16
