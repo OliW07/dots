@@ -15,6 +15,9 @@ parser.add_argument(
     "--apply", action="store_true", help="run setup instead of previewing it"
 )
 parser.add_argument(
+    "--force", action="store_true", help="replace paths that conflict with symlinks"
+)
+parser.add_argument(
     "--deps-only", action="store_true", help="skip symlinks, services, and wallpaper"
 )
 args = parser.parse_args()
@@ -80,7 +83,9 @@ def get_linux_links(root):
         links["hypr/support/bin/" + name] = ".local/bin/" + name
 
     links = {str(platform / key): val for key, val in links.items()}
-    links[root / "wallpapers/brown-mountains.jpg"] = ".config/wallpapers/brown-mountains.jpg"
+    links[root / "wallpapers/brown-mountains.jpg"] = (
+        ".config/wallpapers/brown-mountains.jpg"
+    )
 
     for path in (platform / "noctalia/applications").glob("*.desktop"):
         links[str(path)] = ".local/share/applications/" + path.name
@@ -130,32 +135,34 @@ def get_links(root):
     return links | get_darwin_links(root)
 
 
-def create_symlinks():
-    links = get_links(root)
-
-    # Validate everything before changing any destinations.
-    for source, destination in links.items():
-        if not Path(source).exists():
+def create_symlinks(apply=False):
+    for source, destination in get_links(root).items():
+        source = Path(source)
+        if not source.exists():
             parser.error(f"missing source: {source}")
         target = home / destination
         if target.resolve() == root or root.is_relative_to(target.resolve()):
             parser.error(f"destination contains this repository: {target}")
-
-    for source, destination in links.items():
-        source = root / source
-        target = home / destination
         if target.is_symlink() and target.resolve() == source.resolve():
             continue
-        print(f"{target} -> {source}")
-        if not args.apply:
-            continue
-        if target.exists() or target.is_symlink():
-            if target.is_dir() and not target.is_symlink():
-                shutil.rmtree(target)
+        path = target
+        while not path.parent.is_dir():
+            path = path.parent
+        if path.exists() or path.is_symlink():
+            if not args.force:
+                parser.error(f"{path} already exists; use --force to replace it")
+            if not apply:
+                print(f"replace {path}")
+            elif path.is_dir() and not path.is_symlink():
+                shutil.rmtree(path)
             else:
-                target.unlink()
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.symlink_to(source, target_is_directory=source.is_dir())
+                path.unlink()
+
+        if apply:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.symlink_to(source, target_is_directory=source.is_dir())
+        else:
+            print(f"{target} -> {source}")
 
 
 def setup_systemctl():
@@ -171,6 +178,7 @@ def setup_systemctl():
         ],
         args.apply,
     )
+    run(["hyprctl", "reload"], args.apply)
 
 
 def setup_darwin_wallpaper():
@@ -189,7 +197,10 @@ for command in package_commands(root, system):
     run(command, args.apply)
 
 if not args.deps_only:
+    # Check all links before changing any of them.
     create_symlinks()
+    if args.apply:
+        create_symlinks(apply=True)
     if system == "darwin":
         setup_darwin_wallpaper()
     else:
