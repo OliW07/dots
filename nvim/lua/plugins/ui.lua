@@ -26,6 +26,7 @@ return {
       require('telescope').setup {
         pickers = {
           find_files = {
+            hidden = true,
             theme = 'dropdown',
             previewer = false,
             layout_config = { width = 0.9, height = 0.7 },
