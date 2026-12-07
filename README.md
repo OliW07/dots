@@ -5,9 +5,9 @@ I like to keep all my app configurations and custom scripts / workflows in one p
 ## Setup
 
 ```sh
-python3 setup.py                       # preview packages, symlinks, and services
+python3 setup.py                       # preview setup
 python3 setup.py --deps-only --apply   # install dependencies only
-python3 setup.py --apply               # install packages and create config symlinks
+python3 setup.py --apply               # install packages and configure the desktop
 ```
 
 `platform/packages.txt` lists packages with the same install name in Homebrew and DNF. Use
@@ -18,5 +18,4 @@ macOS setup uses Homebrew. Fedora setup uses DNF and needs
 repositories that provide Hyprland and Noctalia, such as the `sdegler/hyprland` COPR for Hyprland.
 
 Full setup creates symlinks on both platforms after package installation succeeds. On Fedora it
-also enables user services. Back up existing configs before running full setup. It replaces
-existing files and directories at the link destinations.
+also enables user services. On macOS it sets the wallpaper on every connected display.

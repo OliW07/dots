@@ -15,7 +15,7 @@ parser.add_argument(
     "--apply", action="store_true", help="run setup instead of previewing it"
 )
 parser.add_argument(
-    "--deps-only", action="store_true", help="skip Fedora symlinks and services"
+    "--deps-only", action="store_true", help="skip symlinks, services, and wallpaper"
 )
 args = parser.parse_args()
 
@@ -58,6 +58,7 @@ def get_linux_links(root):
     platform = root / "platform/linux"
 
     links = {
+        "kitty.conf": ".config/kitty/kitty.conf",
         "mimeapps.list": ".config/mimeapps.list",
         "nvim.desktop": ".local/share/applications/nvim.desktop",
         "user-dirs.dirs": ".config/user-dirs.dirs",
@@ -79,6 +80,7 @@ def get_linux_links(root):
         links["hypr/support/bin/" + name] = ".local/bin/" + name
 
     links = {str(platform / key): val for key, val in links.items()}
+    links[root / "wallpapers/brown-mountains.jpg"] = ".config/wallpapers/brown-mountains.jpg"
 
     for path in (platform / "noctalia/applications").glob("*.desktop"):
         links[str(path)] = ".local/share/applications/" + path.name
@@ -97,7 +99,13 @@ def get_linux_links(root):
 
 
 def get_darwin_links(root):
-    links = {"aerospace": ".config/aerospace", "bordersrc": ".config/borders/bordersrc"}
+    links = {
+        ".bash_profile": ".bash_profile",
+        "aerospace": ".config/aerospace",
+        "bordersrc": ".config/borders/bordersrc",
+        "ghostty/config.ghostty": ".config/ghostty/config.ghostty",
+        "ghostty/themes/Warm Earth": ".config/ghostty/themes/Warm Earth",
+    }
     links = {root / "platform/darwin" / key: value for key, value in links.items()}
     return links
 
@@ -109,7 +117,6 @@ def get_links(root):
         "starship.toml": ".config/starship.toml",
         "clang-format": ".clang-format",
         "gitconfig": ".gitconfig",
-        "kitty.conf": ".config/kitty/kitty.conf",
         "btop.conf": ".config/btop/btop.conf",
         "gh.yml": ".config/gh/config.yml",
         "nvim": ".config/nvim",
@@ -152,19 +159,29 @@ def create_symlinks():
 
 
 def setup_systemctl():
-    if system == "linux":
-        run(["systemctl", "--user", "daemon-reload"], args.apply)
-        run(
-            [
-                "systemctl",
-                "--user",
-                "enable",
-                "hypridle.service",
-                "lid-watcher.service",
-                "noctalia.service",
-            ],
-            args.apply,
-        )
+    run(["systemctl", "--user", "daemon-reload"], args.apply)
+    run(
+        [
+            "systemctl",
+            "--user",
+            "enable",
+            "hypridle.service",
+            "lid-watcher.service",
+            "noctalia.service",
+        ],
+        args.apply,
+    )
+
+
+def setup_darwin_wallpaper():
+    wallpaper = root / "wallpapers/brown-mountains.jpg"
+    script = """on run argv
+    tell application "System Events" to set picture of every desktop to item 1 of argv
+end run"""
+    run(
+        ["/usr/bin/osascript", "-e", script, "--", str(wallpaper)],
+        args.apply,
+    )
 
 
 # Install dependancies
@@ -173,4 +190,7 @@ for command in package_commands(root, system):
 
 if not args.deps_only:
     create_symlinks()
-    setup_systemctl()
+    if system == "darwin":
+        setup_darwin_wallpaper()
+    else:
+        setup_systemctl()
