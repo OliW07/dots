@@ -1,0 +1,28 @@
+theme = Warm Earth
+background-opacity = 0.7
+font-size = 18
+
+# Give the text room to breathe.
+window-padding-x = 16
+window-padding-y = 12
+window-padding-balance = true
+
+# Keep the draggable titlebar and tabs, hide its icons.
+macos-titlebar-style = transparent
+macos-titlebar-proxy-icon = hidden
+macos-window-buttons = hidden
+
+cursor-style = bar
+cursor-style-blink = false
+mouse-hide-while-typing = true
+
+# Send standard Ctrl+L to the shell for clear-screen and prompt redraw.
+keybind = ctrl+l=text:\x0c
+
+# Quit the app when its last terminal window closes.
+quit-after-last-window-closed = true
+
+# Close immediately when requested, including through AeroSpace.
+confirm-close-surface = false
+
+window-inherit-font-size = false

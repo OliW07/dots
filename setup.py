@@ -101,6 +101,8 @@ def get_darwin_links(root):
     links = {
         "aerospace": ".config/aerospace",
         "bordersrc": ".config/borders/bordersrc",
+        "ghostty/config.ghostty": ".config/ghostty/config.ghostty",
+        "ghostty/themes/Warm Earth": ".config/ghostty/themes/Warm Earth",
     }
     links = {root / "platform/darwin" / key: value for key, value in links.items()}
     return links
