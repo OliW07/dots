@@ -7,15 +7,16 @@ local clipboard   = "noctalia msg panel-toggle clipboard"
 
 local mainMod     = "ALT"
 
+hl.config({ binds = { window_direction_monitor_fallback = false } })
+
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + Backspace", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + b", hl.dsp.exec_cmd(terminal .. " btop"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(clipboard))
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd(lockscreen))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 
@@ -30,13 +31,11 @@ hl.bind("SUPER + SHIFT + k", hl.dsp.window.move({ direction = "up" }))
 hl.bind("SUPER + SHIFT + j", hl.dsp.window.move({ direction = "down" }))
 hl.bind(mainMod .. "\n+ F ", hl.dsp.window.fullscreen({ mode = 0, action = "toggle" }))
 
-for i = 1, 9 do
-    hl.bind(mainMod .. " + " .. i, hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+local workspaceKeys = { "A", "R", "S", "T", "N", "E", "I", "O", "G", "M" }
+for id, key in ipairs(workspaceKeys) do
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = id }))
+    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = id }))
 end
-
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
@@ -59,5 +58,5 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
-hl.bind("CTRL + SHIFT + S", hl.dsp.exec_cmd('"$HOME/.local/bin/screenshot" --select'))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('"$HOME/.local/bin/screenshot" --select'))
 hl.bind("Print", hl.dsp.exec_cmd('"$HOME/.local/bin/screenshot"'))
