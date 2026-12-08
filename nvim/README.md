@@ -93,7 +93,8 @@ See [tests/README.md](tests/README.md) for prerequisites and coverage.
 ## ClickHouse SQL
 
 In a SQL file, press `Space k q` to save changes and run the file through `chq`.
-Results open in a terminal split.
+Results open in a read-only split and wrap on screen without adding line breaks
+to the output.
 
 On `mac-work`, run `:SqlSchemaSync` with `chq` on your PATH to cache the Cloud
 schema. In a SQL buffer, Blink suggests SQL keywords, table names and column

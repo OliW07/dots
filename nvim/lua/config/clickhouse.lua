@@ -89,7 +89,42 @@ function M.query_file()
     return vim.notify('chq is required to run ClickHouse queries', vim.log.levels.ERROR)
   end
   vim.cmd.update()
-  require('config.tasks').run_in_terminal({ 'chq', file }, vim.fn.getcwd())
+
+  local cwd = vim.fn.getcwd()
+  local buf = vim.api.nvim_create_buf(false, true)
+  vim.bo[buf].bufhidden = 'wipe'
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, { 'Running ClickHouse query…' })
+  local last = vim.t.clickhouse_results
+  local win = last and vim.fn.bufwinid(last) or -1
+  if win ~= -1 and not vim.bo[last].modifiable then
+    vim.api.nvim_win_set_buf(win, buf)
+    vim.api.nvim_set_current_win(win)
+  else
+    win = vim.api.nvim_open_win(buf, true, { split = 'below', win = -1, height = 12 })
+  end
+  vim.t.clickhouse_results = buf
+  vim.wo[win].wrap = true
+  vim.wo[win].linebreak = true
+  vim.wo[win].list = false
+
+  vim.system(
+    { 'chq', file },
+    { cwd = cwd, text = true },
+    vim.schedule_wrap(function(result)
+      if not vim.api.nvim_buf_is_valid(buf) then
+        return
+      end
+      local output = result.stdout
+      if result.stderr ~= '' then
+        output = output == '' and result.stderr or output .. '\n' .. result.stderr
+      end
+      if output == '' then
+        output = result.code == 0 and 'No rows returned' or ('chq exited with code %d'):format(result.code)
+      end
+      vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.split(output:gsub('\n$', ''), '\n', { plain = true }))
+      vim.bo[buf].modifiable = false
+    end)
+  )
 end
 
 function M.new()
