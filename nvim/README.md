@@ -90,7 +90,10 @@ Run `python3 tests/run.py` from this directory. Tests use temporary projects,
 local Git repositories, and real Neovim plugins and language-server processes.
 See [tests/README.md](tests/README.md) for prerequisites and coverage.
 
-## ClickHouse completion
+## ClickHouse SQL
+
+In a SQL file, press `Space k q` to save changes and run the file through `chq`.
+Results open in a terminal split.
 
 On `mac-work`, run `:SqlSchemaSync` with `chq` on your PATH to cache the Cloud
 schema. In a SQL buffer, Blink suggests SQL keywords, table names and column

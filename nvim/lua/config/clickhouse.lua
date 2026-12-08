@@ -50,6 +50,7 @@ function M.sync()
     SELECT database, table, name FROM system.columns
     WHERE database NOT IN ('system', 'information_schema', 'INFORMATION_SCHEMA')
     ORDER BY database, table, position
+    FORMAT TabSeparated
   ]]
   vim.system(
     { 'chq', '-' },
@@ -72,6 +73,18 @@ function M.sync()
       vim.notify 'ClickHouse schema refreshed'
     end)
   )
+end
+
+function M.query_file()
+  local file = vim.api.nvim_buf_get_name(0)
+  if file == '' or vim.bo.buftype ~= '' then
+    return vim.notify('Open a named SQL file first', vim.log.levels.WARN)
+  end
+  if vim.fn.executable 'chq' == 0 then
+    return vim.notify('chq is required to run ClickHouse queries', vim.log.levels.ERROR)
+  end
+  vim.cmd.update()
+  require('config.tasks').run_in_terminal({ 'chq', file }, vim.fn.getcwd())
 end
 
 function M.new()

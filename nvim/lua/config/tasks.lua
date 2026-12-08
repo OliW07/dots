@@ -143,6 +143,8 @@ local function run_in_terminal(cmd, cwd)
   end
 end
 
+M.run_in_terminal = run_in_terminal
+
 function M.cmake(command)
   local root = cmake_root()
   if not root then
