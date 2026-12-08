@@ -1,7 +1,44 @@
 local M = {}
 local cache_dir = vim.fn.stdpath 'cache' .. '/clickhouse'
 local cache = cache_dir .. '/columns.tsv'
-local columns
+local schema
+local kind = vim.lsp.protocol.CompletionItemKind
+
+local keywords = [[
+  SELECT DISTINCT FROM FINAL WHERE PREWHERE JOIN INNER LEFT RIGHT FULL CROSS OUTER AS ON USING
+  ARRAY GLOBAL ANY ALL AND OR NOT IN BETWEEN LIKE ILIKE IS NULL WITH GROUP BY HAVING QUALIFY
+  ORDER ASC DESC LIMIT OFFSET UNION EXCEPT INTERSECT OVER PARTITION WINDOW CASE WHEN THEN ELSE END
+  SHOW DESCRIBE EXPLAIN CREATE TABLE VIEW INSERT INTO VALUES ALTER DROP SETTINGS FORMAT
+]]
+local functions = 'count countIf sum sumIf avg min max uniq uniqExact quantile if multiIf coalesce toDate toDateTime'
+
+local function load_schema()
+  local scopes = { [''] = {} }
+  local function add(scope, label, item_kind)
+    scopes[scope] = scopes[scope] or {}
+    scopes[scope][label] = { label = label, kind = item_kind }
+  end
+
+  for keyword in keywords:gmatch '%S+' do
+    add('', keyword, kind.Keyword)
+  end
+  for name in functions:gmatch '%S+' do
+    add('', name, kind.Function)
+  end
+  if vim.fn.filereadable(cache) == 1 then
+    for _, row in ipairs(vim.fn.readfile(cache)) do
+      local database, relation, name = row:match '^([%w_]+)\t([%w_]+)\t([%w_]+)$'
+      if database then
+        local qualified = database .. '.' .. relation
+        add('', qualified, kind.Struct)
+        add(database, relation, kind.Struct)
+        add(qualified, name, kind.Field)
+        add('', name, kind.Field)
+      end
+    end
+  end
+  return scopes
+end
 
 function M.sync()
   if vim.fn.executable 'chq' == 0 then
@@ -31,7 +68,7 @@ function M.sync()
         vim.notify('Could not save ClickHouse schema', vim.log.levels.ERROR)
         return
       end
-      columns = nil
+      schema = nil
       vim.notify 'ClickHouse schema refreshed'
     end)
   )
@@ -46,19 +83,9 @@ function M:get_trigger_characters()
 end
 
 function M:get_completions(ctx, callback)
-  local table_name = ctx.line:sub(1, ctx.cursor[2]):match '([%w_]+%.[%w_]+)%.[%w_]*$'
-  if table_name and not columns and vim.fn.filereadable(cache) == 1 then
-    columns = {}
-    for _, row in ipairs(vim.fn.readfile(cache)) do
-      local database, relation, name = row:match '^([%w_]+)\t([%w_]+)\t([%w_]+)$'
-      if database then
-        local qualified = database .. '.' .. relation
-        columns[qualified] = columns[qualified] or {}
-        table.insert(columns[qualified], { label = name, kind = vim.lsp.protocol.CompletionItemKind.Field })
-      end
-    end
-  end
-  callback { items = table_name and columns and vim.deepcopy(columns[table_name]) or {} }
+  schema = schema or load_schema()
+  local prefix = ctx.line:sub(1, ctx.cursor[2]):match '([%w_.]+)%.[%w_]*$' or ''
+  callback { items = vim.deepcopy(vim.tbl_values(schema[prefix] or {})) }
 end
 
 return M

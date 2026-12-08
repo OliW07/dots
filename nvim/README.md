@@ -93,6 +93,7 @@ See [tests/README.md](tests/README.md) for prerequisites and coverage.
 ## ClickHouse completion
 
 On `mac-work`, run `:SqlSchemaSync` with `chq` on your PATH to cache the Cloud
-schema. In a SQL buffer, type `database.table.` to complete columns for that
-table. Run `:SqlSchemaSync` again when the schema changes. If `chq` needs a
-sign-in, run `clickhousectl cloud auth login` first.
+schema. In a SQL buffer, Blink suggests SQL keywords, table names and column
+names. Type `database.` for tables or `database.table.` for that table's columns.
+Run `:SqlSchemaSync` again when the schema changes. If `chq` needs a sign-in, run
+`clickhousectl cloud auth login` first.
