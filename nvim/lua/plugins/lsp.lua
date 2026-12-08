@@ -72,6 +72,9 @@ return {
     'saghen/blink.cmp',
     event = { 'InsertEnter', 'CmdlineEnter' },
     version = '1.*',
+    init = function()
+      vim.api.nvim_create_user_command('SqlSchemaSync', function() require('config.clickhouse').sync() end, {})
+    end,
     dependencies = {
       'folke/lazydev.nvim',
     },
@@ -92,7 +95,9 @@ return {
       },
       sources = {
         default = { 'lsp', 'path', 'lazydev' },
+        per_filetype = { sql = { 'clickhouse', inherit_defaults = true } },
         providers = {
+          clickhouse = { module = 'config.clickhouse' },
           path = { module = 'config.path_completion', score_offset = -10 },
           lazydev = { module = 'lazydev.integrations.blink', score_offset = 100 },
         },

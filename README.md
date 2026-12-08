@@ -19,3 +19,8 @@ repositories that provide Hyprland and Noctalia, such as the `sdegler/hyprland` 
 
 Full setup creates symlinks on both platforms after package installation succeeds. On Fedora it
 also enables user services. On macOS it sets the wallpaper on every connected display.
+
+## Branches
+
+Use `mac-work` for ClickHouse SQL support. Mirror any other commits made there to
+`main`, and regularly merge `main` into `mac-work`.
