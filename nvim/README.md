@@ -98,5 +98,6 @@ Results open in a terminal split.
 On `mac-work`, run `:SqlSchemaSync` with `chq` on your PATH to cache the Cloud
 schema. In a SQL buffer, Blink suggests SQL keywords, table names and column
 names. Type `database.` for tables or `database.table.` for that table's columns.
+In quoted filters such as `WHERE table = '…'`, completion inserts bare names.
 Run `:SqlSchemaSync` again when the schema changes. If `chq` needs a sign-in, run
 `clickhousectl cloud auth login` first.

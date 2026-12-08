@@ -34,6 +34,11 @@ local function load_schema()
         add(database, relation, kind.Struct)
         add(qualified, name, kind.Field)
         add('', name, kind.Field)
+        add(':table', relation, kind.Struct)
+        add(':database', database, kind.Module)
+        add(':name', relation, kind.Struct)
+        add(':name', database, kind.Module)
+        add(':name', name, kind.Field)
       end
     end
   end
@@ -95,10 +100,58 @@ function M:get_trigger_characters()
   return { '.' }
 end
 
+local function open_quote(text)
+  local quote, start, escaped
+  for position, mark in text:gmatch [[()(['"`\])]] do
+    if position ~= escaped then
+      if quote and mark == '\\' then
+        escaped = position + 1
+      elseif quote == mark then
+        quote = nil
+      elseif not quote and mark ~= '\\' then
+        quote, start = mark, position
+      end
+    end
+  end
+  return quote, start
+end
+
+local function qualifier(text)
+  return (text:gsub('(["`])([%w_]+)%1', '%2')):match '([%w_.]+)%.[%w_]*$'
+end
+
 function M:get_completions(ctx, callback)
   schema = schema or load_schema()
-  local prefix = ctx.line:sub(1, ctx.cursor[2]):match '([%w_.]+)%.[%w_]*$' or ''
-  callback { items = vim.deepcopy(vim.tbl_values(schema[prefix] or {})) }
+  local before = ctx.line:sub(1, ctx.cursor[2])
+  local quote, start = open_quote(before)
+  local scope = qualifier(before) or ''
+  local fragment
+  if quote then
+    fragment = before:sub(start + 1)
+    if not fragment:match '^[%w_.]*$' then
+      return callback { items = {} }
+    end
+    local context = before:sub(1, start - 1)
+    if quote == "'" then
+      context = context:lower()
+      local field = context:match '([%w_]+)["`]?%s*=+%s*$' or context:match '([%w_]+)["`]?%s+in%s*%([^()]*$'
+      scope = (field == 'table' or field == 'database') and ':' .. field or ':name'
+    else
+      scope = qualifier(context) or ':name'
+    end
+  end
+  local items = vim.deepcopy(vim.tbl_values(schema[scope] or {}))
+  if fragment then
+    local suffix = ctx.line:sub(ctx.cursor[2] + 1):match '^[%w_.]*'
+    if (fragment .. suffix):find('.', 1, true) then
+      local row = ctx.cursor[1] - 1
+      local range = { start = { line = row, character = start }, ['end'] = { line = row, character = ctx.cursor[2] + #suffix } }
+      for _, item in ipairs(items) do
+        item.textEdit = { newText = item.label, range = range }
+      end
+    end
+  end
+  callback { items = items }
 end
 
 return M
