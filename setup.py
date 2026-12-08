@@ -47,7 +47,7 @@ def package_commands(root, system):
             ["sudo", "dnf", "-y", "install", *packages],
         ]
 
-    return [["brew", "install", *packages]]
+    return [["brew", "install", "--adopt", *packages]]
 
 
 def run(command, apply):
@@ -119,6 +119,7 @@ def get_links(root):
 
     links = {
         ".bashrc": ".bashrc",
+        "opencode": ".config/opencode",
         "starship.toml": ".config/starship.toml",
         "clang-format": ".clang-format",
         "gitconfig": ".gitconfig",
