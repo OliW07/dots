@@ -10,6 +10,7 @@ python
 go
 shellcheck
 ruff
+sqlfluff
 direnv
 # fnm manages the Node version from .nvmrc.
 fnm

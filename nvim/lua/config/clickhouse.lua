@@ -108,7 +108,7 @@ function M.query_file()
   vim.wo[win].list = false
 
   vim.system(
-    { 'chq', '--vars', '{inline_exclusions: true}', file },
+    { 'chq', '--format', 'PrettyCompactMonoBlock', '--vars', '{inline_exclusions: true}', file },
     { cwd = cwd, text = true },
     vim.schedule_wrap(function(result)
       if not vim.api.nvim_buf_is_valid(buf) then

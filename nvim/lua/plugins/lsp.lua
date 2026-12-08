@@ -44,8 +44,17 @@ return {
           if not require('config.buffer').editable(bufnr) then
             return
           end
-          return { timeout_ms = 500, lsp_format = 'fallback', quiet = true }
+          local timeout_ms = vim.bo[bufnr].filetype == 'sql' and 3000 or 500
+          return { timeout_ms = timeout_ms, lsp_format = 'fallback', quiet = true }
         end,
+        formatters = {
+          sqlfluff = {
+            args = { 'format', '--dialect', 'clickhouse', '--templater', 'jinja', '--stdin-filename', '$FILENAME', '-' },
+            cwd = function(_, ctx)
+              return ctx.dirname
+            end,
+          },
+        },
         formatters_by_ft = {
           c = { name = 'clangd' },
           cpp = { name = 'clangd' },
@@ -63,6 +72,7 @@ return {
           rust = { 'rustfmt' },
           dart = { 'dart_format' },
           go = { 'gofumpt' },
+          sql = { 'sqlfluff' },
         },
       }
     end,

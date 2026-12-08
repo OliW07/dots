@@ -92,6 +92,9 @@ See [tests/README.md](tests/README.md) for prerequisites and coverage.
 
 ## ClickHouse SQL
 
+SQL files format on save with SQLFluff using the ClickHouse dialect and Jinja
+templating for dbt references.
+
 In a SQL file, press `Space k q` to save changes and run the file through `chq`.
 Results open in a read-only split and wrap on screen without adding line breaks
 to the output.
