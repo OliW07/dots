@@ -19,7 +19,7 @@
   "plugins": [
     "-opencode.prompt.footer",
     {
-      "package": "/Users/oliver/.local/share/opencode/vim-navigation/node_modules/opencode-vim",
+      "package": "opencode-vim",
       "options": {
         "vim": {
           "defaultMode": "normal",
