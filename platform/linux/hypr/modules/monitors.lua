@@ -1,70 +1,42 @@
-hl.monitor({
-    output   = "",
-    mode     = "preferred",
-    position = "auto",
-    scale    = "auto",
-})
+local LAPTOP = "eDP-1"
+local SWAP_EXTERNALS = false
 
-local owner = {}
+local layouts = {
+    [0] = { laptop = "0x0" },
+    [1] = { left = "0x0", laptop = "3440x1000" },
+    [2] = { left = "0x0", right = "3440x0", laptop = "6880x1000" },
+}
 
-local function is_panel(name)
-    return (name:match("^eDP") or name:match("^LVDS") or name:match("^DSI")) ~= nil
-end
-
-local function left_to_right(a, b)
-    local ap, bp = a.position, b.position
-    if ap.x ~= bp.x then
-        return ap.x < bp.x
-    end
-    if ap.y ~= bp.y then
-        return ap.y < bp.y
-    end
-    return a.name < b.name
-end
-
-local function assign(first, last, monitor)
+local function assign_workspaces(first, last, target)
     for id = first, last do
-        if owner[id] ~= monitor.name then
-            owner[id] = monitor.name
-            hl.workspace_rule({
-                workspace  = tostring(id),
-                monitor    = monitor.name,
-                persistent = true,
-            })
+        hl.workspace_rule({ workspace = tostring(id), monitor = target, persistent = true })
+        if hl.get_workspace(id) then
+            hl.dispatch(hl.dsp.workspace.move({ workspace = id, monitor = target }))
         end
     end
 end
 
 local function apply()
-    local panel
     local externals = {}
     for _, monitor in ipairs(hl.get_monitors()) do
-        if is_panel(monitor.name) then
-            panel = monitor
-        else
-            table.insert(externals, monitor)
+        if monitor.name ~= LAPTOP then
+            table.insert(externals, monitor.name)
         end
     end
-    table.sort(externals, left_to_right)
 
-    local left = externals[1] or panel
-    if not left then
-        return
-    end
-    local right = externals[2] or panel or left
+    -- Keep monitor order independant of connection order
+    table.sort(externals)
+    local left, right = externals[1], externals[2]
+    if SWAP_EXTERNALS and right then left, right = right, left end
 
-    -- A/R/S/T, N/E/I/O, and G/M in binds.lua.
-    assign(1, 4, left)
-    assign(5, 8, right)
-    assign(9, 10, panel or right)
+    local layout = layouts[#externals]
+    if left then hl.monitor({ output = left, position = layout.left }) end
+    if right then hl.monitor({ output = right, position = layout.right }) end
+    hl.monitor({ output = LAPTOP, position = layout.laptop })
 
-    -- Updating the rules alone does not move existing workspaces.
-    for _, ws in ipairs(hl.get_workspaces()) do
-        local want = owner[ws.id]
-        if want and ws.monitor and ws.monitor.name ~= want then
-            hl.dispatch(hl.dsp.workspace.move({ workspace = ws.id, monitor = want }))
-        end
-    end
+    assign_workspaces(1, 4, left or LAPTOP)  -- ARST
+    assign_workspaces(5, 8, right or LAPTOP) -- NEIO
+    assign_workspaces(9, 10, LAPTOP)         -- GM
 end
 
 hl.on("hyprland.start", apply)
