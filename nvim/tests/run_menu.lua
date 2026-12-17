@@ -15,7 +15,6 @@ local function later(ms, fn)
   end, ms)
 end
 local action = vim.fn.maparg('<space>r', 'n', false, true).callback
-assert(not package.loaded.telescope, 'test must start before Telescope is loaded')
 action()
 later(300, function()
   assert(vim.bo.filetype == 'TelescopePrompt', 'first run menu should open the Telescope dropdown')

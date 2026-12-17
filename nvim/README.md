@@ -66,8 +66,8 @@ uses `cf` so `f` is exclusively the search prefix.
 ## Performance and project behaviour
 
 Builds, blame lookups and project formatting use asynchronous processes. Paths
-are passed as arguments rather than interpolated into shell commands. Telescope,
-formatting, debugging, CMake and language support load when needed.
+are passed as arguments rather than interpolated into shell commands. Telescope
+loads at startup so `vim.ui.select` always uses the dropdown.
 
 LSP and formatting share project rules in `lua/config/projects.lua`. Package-local
 Biome config selects Biome and suppresses ESLint; other JS/TS packages use Prettier

@@ -4,6 +4,7 @@ vim.g.maplocalleader = ' '
 vim.o.number = true
 vim.o.mouse = 'a'
 vim.o.laststatus = 3
+vim.o.winborder = 'rounded'
 
 -- Use the system clipboard for default yanks and pastes from startup.
 vim.opt.clipboard = 'unnamedplus'

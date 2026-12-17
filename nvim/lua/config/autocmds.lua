@@ -17,11 +17,7 @@ vim.api.nvim_create_autocmd('FileType', {
         return
       end
       if vim.api.nvim_win_get_config(win).relative ~= '' then
-        vim.api.nvim_win_call(win, function()
-          vim.cmd 'wincmd L'
-          -- CPPMan uses NormalFloat for its two columns of inline padding.
-          vim.opt_local.winhighlight:append { NormalFloat = 'Normal' }
-        end)
+        vim.api.nvim_win_call(win, function() vim.cmd 'wincmd L' end)
       end
     end)
   end,

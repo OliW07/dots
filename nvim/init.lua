@@ -40,6 +40,7 @@ require('lazy').setup({
   require 'plugins.work',
 }, {
   ui = {
+    border = vim.o.winborder,
     icons = {
       cmd = ':',
       config = 'config',
