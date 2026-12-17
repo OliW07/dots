@@ -3,6 +3,7 @@ vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open buffe
 vim.keymap.set('n', '<leader>Q', vim.diagnostic.open_float, { desc = 'Show diagnostic float' })
 vim.keymap.set('n', '<leader>xq', vim.diagnostic.setqflist, { desc = 'Open workspace diagnostic quickfix list' })
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
+vim.keymap.set('n', '<leader>tt', '<cmd>botright 10split | terminal<CR><cmd>startinsert<CR>', { desc = 'Open terminal' })
 
 vim.keymap.set('n', '<S-h>', '<C-w><C-h>', { desc = 'Move focus to left window' })
 vim.keymap.set('n', '<S-l>', '<C-w><C-l>', { desc = 'Move focus to right window' })

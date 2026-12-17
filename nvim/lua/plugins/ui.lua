@@ -144,9 +144,6 @@ return {
     build = function()
       vim.fn['mkdp#util#install']()
     end,
-    config = function()
-      vim.g.mkdp_auto_close = 1
-    end,
   },
 
   {
@@ -203,26 +200,6 @@ return {
     end,
   },
 
-  {
-    'akinsho/toggleterm.nvim',
-    cmd = { 'ToggleTerm', 'TermExec' },
-    opts = {
-      size = 10,
-      open_mapping = '<C-\\>',
-      hide_numbers = true,
-      shade_filetypes = {},
-      shade_terminals = true,
-      shading_factor = 0,
-      start_in_insert = true,
-      persist_size = true,
-      direction = 'horizontal',
-      close_on_exit = true,
-    },
-    keys = {
-      { '<C-\\>',     '<Cmd>ToggleTerm<CR>', desc = 'Toggle terminal' },
-      { '<leader>tt', '<Cmd>ToggleTerm<CR>', desc = 'Toggle terminal' },
-    },
-  },
   {
     'ThePrimeagen/harpoon',
     branch = 'harpoon2',

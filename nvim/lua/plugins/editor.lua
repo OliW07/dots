@@ -87,18 +87,4 @@ return {
     'dkarter/bullets.vim',
     ft = { 'markdown', 'text' },
   },
-
-  {
-    'MeanderingProgrammer/render-markdown.nvim',
-    dependencies = { 'nvim-treesitter/nvim-treesitter' },
-    ft = { 'markdown', 'Avante' },
-    opts = {
-      heading = { sign = false, icons = {}, backgrounds = {} },
-      code = { sign = false, language_icon = false, highlight = 'CursorLine' },
-      checkbox = { enabled = false },
-      bullet = { enabled = false },
-      link = { enabled = false },
-      quote = { enabled = false },
-    },
-  },
 }
