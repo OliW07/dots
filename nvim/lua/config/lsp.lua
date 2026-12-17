@@ -111,15 +111,6 @@ function M.setup()
       init_options = { fallbackFlags = { '-std=c++23' } },
     })
   end
-  local flutter = vim.fn.exepath 'flutter'
-  local dart = flutter ~= '' and vim.fs.joinpath(vim.fs.dirname(flutter), 'dart') or ''
-  if vim.fn.executable(dart) ~= 1 then
-    dart = vim.fn.exepath 'dart'
-  end
-  if dart ~= '' then
-    vim.lsp.config('dartls', { cmd = { dart, 'language-server', '--protocol=lsp' } })
-    names[#names + 1] = 'dartls'
-  end
   for _, name in ipairs(names) do
     local config = vim.lsp.config[name]
     local root_dir, markers, required = config.root_dir, config.root_markers, config.workspace_required

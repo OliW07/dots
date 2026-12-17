@@ -60,7 +60,6 @@ return {
           css = { 'prettier' },
           yaml = { 'prettier' },
           rust = { 'rustfmt' },
-          dart = { 'dart_format' },
         },
       }
     end,

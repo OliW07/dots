@@ -27,7 +27,6 @@ return {
         'c',
         'cpp',
         'css',
-        'dart',
         'diff',
         'html',
         'javascript',
