@@ -7,6 +7,27 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 })
 
 vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'cppman',
+  group = vim.api.nvim_create_augroup('cppman-settings', { clear = true }),
+  desc = 'Move CPPMan documentation into a right-hand split',
+  callback = function(event)
+    local win = vim.api.nvim_get_current_win()
+    vim.schedule(function()
+      if not vim.api.nvim_win_is_valid(win) or vim.api.nvim_win_get_buf(win) ~= event.buf then
+        return
+      end
+      if vim.api.nvim_win_get_config(win).relative ~= '' then
+        vim.api.nvim_win_call(win, function()
+          vim.cmd 'wincmd L'
+          -- CPPMan uses NormalFloat for its two columns of inline padding.
+          vim.opt_local.winhighlight:append { NormalFloat = 'Normal' }
+        end)
+      end
+    end)
+  end,
+})
+
+vim.api.nvim_create_autocmd('FileType', {
   pattern = 'markdown',
   group = vim.api.nvim_create_augroup('markdown-settings', { clear = true }),
   callback = function()

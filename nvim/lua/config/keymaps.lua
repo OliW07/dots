@@ -78,6 +78,8 @@ vim.keymap.set('n', '<leader>fc', function()
   require('telescope.builtin').colorscheme()
 end, { desc = 'Find colorschemes' })
 
+vim.keymap.set('n', '<leader>ch', '<cmd>CPPMan<CR>', { desc = 'CppRef pages' })
+
 vim.keymap.set('n', '<leader>gb', function()
   require('gitsigns').blame_line()
 end, { desc = 'Git blame line' })
