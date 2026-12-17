@@ -88,7 +88,20 @@ return {
       },
     },
   },
-
+  {
+    "simonwinther/cppman.nvim",
+    version = "*",
+    cmd = "CPPMan",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-telescope/telescope.nvim",
+    },
+    opts = {
+      picker = {
+        provider = "telescope",
+      },
+    },
+  },
   {
     'sainnhe/everforest',
     lazy = false,
@@ -245,7 +258,8 @@ return {
       harpoon:setup()
 
       vim.keymap.set('n', '<leader>ha', function() harpoon:list():add() end, { desc = 'Add file to Harpoon' })
-      vim.keymap.set('n', '<leader>hr', function() harpoon:list():remove() end, { desc = 'Remove current file from Harpoon' })
+      vim.keymap.set('n', '<leader>hr', function() harpoon:list():remove() end,
+        { desc = 'Remove current file from Harpoon' })
       vim.keymap.set('n', '<leader>hf', function()
         local list = harpoon:list()
         local slots = {}
