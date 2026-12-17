@@ -166,34 +166,6 @@ return {
         ['gy'] = 'actions.yank_entry',
       },
     },
-    config = function(_, opts)
-      require('oil').setup(opts)
-      local stdin = false
-      vim.api.nvim_create_autocmd('StdinReadPre', {
-        once = true,
-        callback = function()
-          stdin = true
-        end,
-      })
-      vim.api.nvim_create_autocmd('VimEnter', {
-        once = true,
-        callback = function()
-          vim.schedule(function()
-            if
-                not stdin
-                and vim.fn.argc() == 0
-                and vim.bo.buftype == ''
-                and not vim.bo.modified
-                and vim.api.nvim_buf_get_name(0) == ''
-                and vim.api.nvim_buf_line_count(0) == 1
-                and vim.api.nvim_buf_get_lines(0, 0, 1, false)[1] == ''
-            then
-              require('oil').open()
-            end
-          end)
-        end,
-      })
-    end,
   },
 
   {
