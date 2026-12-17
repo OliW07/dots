@@ -80,16 +80,6 @@ there is a `selene.toml`. Files over 1 MiB or 20,000 lines skip automatic LSP,
 Treesitter highlighting, linting and format-on-save. Thresholds live in
 `lua/config/buffer.lua`. Explicit formatting remains available.
 
-## Layout and tests
-
-`lua/plugins/` contains plugin declarations and loading triggers. `lua/config/`
-contains editor settings and focused modules for projects, LSP, lint, debugger,
-and build tasks. `work.lua` keeps the local Flutter PATH and Linear mapping.
-
-Run `python3 tests/run.py` from this directory. Tests use temporary projects,
-local Git repositories, and real Neovim plugins and language-server processes.
-See [tests/README.md](tests/README.md) for prerequisites and coverage.
-
 ## Branch scope
 
 SQL and PR-review workflows belong only to `mac-work`. Start shared editor changes
