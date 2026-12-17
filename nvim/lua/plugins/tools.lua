@@ -7,59 +7,22 @@ return {
       'mason-org/mason.nvim',
     },
     keys = {
-      {
-        '<F5>',
-        function()
-          require('dap').continue()
-        end,
-        desc = 'Debug start/continue',
-      },
-      {
-        '<F1>',
-        function()
-          require('dap').step_into()
-        end,
-        desc = 'Debug step into',
-      },
-      {
-        '<F2>',
-        function()
-          require('dap').step_over()
-        end,
-        desc = 'Debug step over',
-      },
-      {
-        '<F3>',
-        function()
-          require('dap').step_out()
-        end,
-        desc = 'Debug step out',
-      },
-      {
-        '<leader>bb',
-        function()
-          require('dap').toggle_breakpoint()
-        end,
-        desc = 'Toggle breakpoint',
-      },
+      { '<F5>', '<cmd>DapContinue<CR>', desc = 'Debug start/continue' },
+      { '<F1>', '<cmd>DapStepInto<CR>', desc = 'Step into' },
+      { '<F2>', '<cmd>DapStepOver<CR>', desc = 'Step over' },
+      { '<F3>', '<cmd>DapStepOut<CR>', desc = 'Step out' },
+      { '<F7>', function() require('dapui').toggle() end, desc = 'Debug UI' },
+      { '<leader>bb', '<cmd>DapToggleBreakpoint<CR>', desc = 'Toggle breakpoint' },
       {
         '<leader>bB',
         function()
           require('dap').set_breakpoint(vim.fn.input 'Breakpoint condition: ')
         end,
-        desc = 'Set breakpoint',
-      },
-      {
-        '<F7>',
-        function()
-          require('dapui').toggle()
-        end,
-        desc = 'Debug UI',
+        desc = 'Conditional breakpoint',
       },
     },
-    config = function()
-      require('config.dap').setup()
-    end,
+    main = 'config.dap',
+    opts = {},
   },
 
   {

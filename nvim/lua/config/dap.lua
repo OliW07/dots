@@ -57,14 +57,12 @@ function M.setup()
         return vim.fn.input('Executable: ', vim.fn.getcwd() .. '/build/', 'file')
       end,
       cwd = '${workspaceFolder}',
-      stopOnEntry = false,
-      args = {},
     },
   }
   dap.configurations.c = dap.configurations.cpp
   dap.adapters.python = function(callback)
-    local command = executable { 'debugpy-adapter' }
-    if not command then
+    local command = vim.fn.exepath 'debugpy-adapter'
+    if command == '' then
       error 'Python debugging needs :MasonInstall debugpy'
     end
     callback { type = 'executable', command = command }
@@ -92,9 +90,7 @@ function M.setup()
       },
     },
   }
-  dap.listeners.after.event_initialized.dapui_config = function()
-    ui.open()
-  end
+  dap.listeners.after.event_initialized.dapui_config = function() ui.open() end
 end
 
 return M
