@@ -23,7 +23,7 @@ require 'config.autocmds'
 require 'config.work'
 
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   local lazyrepo = 'https://github.com/folke/lazy.nvim.git'
   local out = vim.fn.system { 'git', 'clone', '--filter=blob:none', '--branch=stable', lazyrepo, lazypath }
   if vim.v.shell_error ~= 0 then
@@ -32,37 +32,8 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-require('lazy').setup({
-  require 'plugins.lsp',
-  require 'plugins.ui',
-  require 'plugins.tools',
-  require 'plugins.editor',
-  require 'plugins.work',
-}, {
-  ui = {
-    border = vim.o.winborder,
-    icons = {
-      cmd = ':',
-      config = 'config',
-      debug = 'debug',
-      event = 'on',
-      favorite = '*',
-      ft = 'ft',
-      init = 'init',
-      import = 'from',
-      keys = 'key',
-      lazy = '',
-      plugin = '',
-      loaded = '+',
-      not_loaded = '-',
-      runtime = 'rtp',
-      require = 'require',
-      source = 'src',
-      start = 'start',
-      task = '',
-      list = { '-', '-', '-', '-' },
-    },
-  },
+require('lazy').setup('plugins', {
+  ui = { border = vim.o.winborder },
 })
 
 if vim.fn.executable 'win32yank.exe' == 1 then

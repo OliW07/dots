@@ -1,4 +1,24 @@
+local function cmake(command)
+  return function() require('config.tasks').cmake(command) end
+end
+
 return {
+  {
+    'WhoIsSethDaniel/mason-tool-installer.nvim',
+    cmd = { 'MasonToolsInstall', 'MasonToolsUpdate', 'MasonToolsClean' },
+    dependencies = { 'mason-org/mason.nvim' },
+    opts = {
+      run_on_start = false,
+      ensure_installed = {
+        'lua-language-server', 'typescript-language-server', 'json-lsp', 'yaml-language-server',
+        'html-lsp', 'css-lsp', 'bash-language-server', 'marksman', 'clangd', 'pyright',
+        'tailwindcss-language-server', 'biome', 'eslint-lsp',
+        'prettier', 'stylua', 'ruff', 'shellcheck',
+        'selene', 'yamllint', 'clang-format', 'debugpy',
+      },
+    },
+  },
+
   {
     'mfussenegger/nvim-dap',
     dependencies = {
@@ -7,79 +27,39 @@ return {
       'mason-org/mason.nvim',
     },
     keys = {
-      {
-        '<F5>',
-        function()
-          require('dap').continue()
-        end,
-        desc = 'Debug start/continue',
-      },
-      {
-        '<F1>',
-        function()
-          require('dap').step_into()
-        end,
-        desc = 'Debug step into',
-      },
-      {
-        '<F2>',
-        function()
-          require('dap').step_over()
-        end,
-        desc = 'Debug step over',
-      },
-      {
-        '<F3>',
-        function()
-          require('dap').step_out()
-        end,
-        desc = 'Debug step out',
-      },
-      {
-        '<leader>bb',
-        function()
-          require('dap').toggle_breakpoint()
-        end,
-        desc = 'Toggle breakpoint',
-      },
+      { '<F5>', '<cmd>DapContinue<CR>', desc = 'Debug start/continue' },
+      { '<F1>', '<cmd>DapStepInto<CR>', desc = 'Step into' },
+      { '<F2>', '<cmd>DapStepOver<CR>', desc = 'Step over' },
+      { '<F3>', '<cmd>DapStepOut<CR>', desc = 'Step out' },
+      { '<F7>', function() require('dapui').toggle() end, desc = 'Debug UI' },
+      { '<leader>bb', '<cmd>DapToggleBreakpoint<CR>', desc = 'Toggle breakpoint' },
       {
         '<leader>bB',
         function()
           require('dap').set_breakpoint(vim.fn.input 'Breakpoint condition: ')
         end,
-        desc = 'Set breakpoint',
-      },
-      {
-        '<F7>',
-        function()
-          require('dapui').toggle()
-        end,
-        desc = 'Debug UI',
+        desc = 'Conditional breakpoint',
       },
     },
-    config = function()
-      require('config.dap').setup()
-    end,
+    main = 'config.dap',
+    opts = {},
   },
 
   {
     'mfussenegger/nvim-lint',
     event = { 'BufReadPre', 'BufNewFile' },
-    config = function()
-      require('config.lint').setup()
-    end,
+    main = 'config.lint',
+    opts = {},
   },
 
   {
     'Civitasv/cmake-tools.nvim',
     dependencies = { 'nvim-lua/plenary.nvim' },
-    lazy = true,
     cmd = {
       'CMakeGenerate',
       'CMakeBuild',
       'CMakeRun',
       'CMakeDebug',
-      'CMakeRunTest',
       'CMakeSelectBuildType',
       'CMakeSelectBuildTarget',
       'CMakeSelectLaunchTarget',
@@ -87,93 +67,31 @@ return {
       'CMakeSelectBuildDir',
     },
     keys = {
-      {
-        '<leader>cc',
-        function()
-          require('config.tasks').cmake 'CMakeGenerate'
-        end,
-        desc = 'CMake configure',
-      },
-      {
-        '<leader>cg',
-        function()
-          require('config.tasks').cmake 'CMakeGenerate'
-        end,
-        desc = 'CMake generate',
-      },
-      {
-        '<leader>cb',
-        function()
-          require('config.tasks').cmake 'CMakeBuild'
-        end,
-        desc = 'CMake build',
-      },
-      {
-        '<leader>cr',
-        function()
-          require('config.tasks').cmake 'CMakeRun'
-        end,
-        desc = 'CMake run',
-      },
-      {
-        '<leader>cd',
-        function()
-          require('config.tasks').cmake 'CMakeDebug'
-        end,
-        desc = 'CMake debug',
-      },
-      {
-        '<leader>ct',
-        function()
-          require('config.tasks').cmake 'CMakeSelectBuildType'
-        end,
-        desc = 'Select build type',
-      },
-      {
-        '<leader>cs',
-        function()
-          require('config.tasks').cmake 'CMakeSelectBuildTarget'
-        end,
-        desc = 'Select build target',
-      },
-      {
-        '<leader>cT',
-        function()
-          require('config.tasks').cmake 'CMakeRunTest'
-        end,
-        desc = 'CMake tests',
-      },
-      {
-        '<leader>cl',
-        function()
-          require('config.tasks').cmake 'CMakeSelectLaunchTarget'
-        end,
-        desc = 'Select launch target',
-      },
+      { '<leader>cc', cmake 'CMakeGenerate', desc = 'CMake configure' },
+      { '<leader>cb', cmake 'CMakeBuild', desc = 'CMake build' },
+      { '<leader>cr', cmake 'CMakeRun', desc = 'CMake run' },
+      { '<leader>cd', cmake 'CMakeDebug', desc = 'CMake debug' },
+      { '<leader>ct', cmake 'CMakeSelectBuildType', desc = 'Select build type' },
+      { '<leader>cs', cmake 'CMakeSelectBuildTarget', desc = 'Select build target' },
+      { '<leader>cl', cmake 'CMakeSelectLaunchTarget', desc = 'Select launch target' },
     },
-    config = function(_, opts)
-      local cmake = require 'cmake-tools'
+    config = function()
+      local tools = require 'cmake-tools'
       -- The pinned executor and runner call this hook unconditionally before spawning.
       require('cmake-tools.utils').save_all_named_buffers = function()
-        require('config.tasks').save_project(cmake.get_config().cwd)
+        require('config.tasks').save_project(tools.get_config().cwd)
       end
-      cmake.setup(opts)
-    end,
-    opts = function()
-      local mac = vim.fn.has 'mac' == 1
-      return {
+      local dap = { type = 'lldb' }
+      if vim.fn.has 'mac' == 1 then
+        -- Apple's LLDB can time out attaching through the terminal launcher.
+        dap.runInTerminal = false
+        dap.console = 'internalConsole'
+      end
+      tools.setup {
         cmake_build_directory = 'build',
         cmake_regenerate_on_save = false,
-        cmake_generate_options = { '-DCMAKE_EXPORT_COMPILE_COMMANDS=1' },
-        cmake_build_args = { '-j', tostring(require('config.tasks').jobs()) },
-        cmake_executor = { name = 'quickfix', opts = {} },
-        cmake_runner = { name = 'terminal' },
-        cmake_dap_configuration = {
-          type = 'lldb',
-          -- Apple's LLDB can time out attaching through the terminal launcher.
-          runInTerminal = not mac,
-          console = mac and 'internalConsole' or 'integratedTerminal',
-        },
+        cmake_build_options = { '-j', tostring(vim.uv.available_parallelism()) },
+        cmake_dap_configuration = dap,
       }
     end,
   },

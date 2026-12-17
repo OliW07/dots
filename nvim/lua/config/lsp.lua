@@ -6,16 +6,12 @@ function M.setup()
     group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
     callback = function(event)
       local buf = event.buf
-      local function map(key, callback, description, modes)
-        vim.keymap.set(modes or 'n', key, callback, { buffer = buf, desc = 'LSP: ' .. description })
+      local function map(key, callback, description)
+        vim.keymap.set('n', key, callback, { buffer = buf, desc = 'LSP: ' .. description })
       end
-      map('grn', vim.lsp.buf.rename, 'Rename')
-      map('gra', vim.lsp.buf.code_action, 'Code action', { 'n', 'x' })
-      map('grr', vim.lsp.buf.references, 'References')
       local telescope = require 'telescope.builtin'
       map('gri', telescope.lsp_implementations, 'Implementation')
       map('gd', telescope.lsp_definitions, 'Definition')
-      map('grd', telescope.lsp_definitions, 'Definition')
       map('grD', vim.lsp.buf.declaration, 'Declaration')
       map('gO', telescope.lsp_document_symbols, 'Document symbols')
       map('gW', telescope.lsp_dynamic_workspace_symbols, 'Workspace symbols')
@@ -35,11 +31,6 @@ function M.setup()
           buffer = buf,
           callback = vim.lsp.buf.clear_references,
         })
-      end
-      if client and client:supports_method('textDocument/inlayHint', buf) then
-        map('<leader>th', function()
-          vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = buf }, { bufnr = buf })
-        end, 'Toggle inlay hints')
       end
     end,
   })
@@ -80,7 +71,6 @@ function M.setup()
     'bashls',
     'marksman',
     'clangd',
-    'gopls',
     'tailwindcss',
     'biome',
     'eslint',

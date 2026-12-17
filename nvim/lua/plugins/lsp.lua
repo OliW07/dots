@@ -18,9 +18,8 @@ return {
       'saghen/blink.cmp',
       'sr-tream/clangd-preamble.nvim',
     },
-    config = function()
-      require('config.lsp').setup()
-    end,
+    main = 'config.lsp',
+    opts = {},
   },
 
   {
@@ -71,7 +70,6 @@ return {
           yaml = { 'prettier' },
           rust = { 'rustfmt' },
           dart = { 'dart_format' },
-          go = { 'gofumpt' },
           sql = { 'sqlfluff' },
         },
       }
@@ -89,7 +87,6 @@ return {
       'folke/lazydev.nvim',
     },
     opts = {
-      keymap = { preset = 'default' },
       cmdline = {
         completion = {
           menu = {
@@ -101,14 +98,12 @@ return {
       },
       completion = {
         menu = { draw = { columns = { { 'label', 'label_description', gap = 1 }, { 'kind' } } } },
-        documentation = { auto_show = false, auto_show_delay_ms = 500 },
       },
       sources = {
         default = { 'lsp', 'path', 'lazydev' },
         per_filetype = { sql = { 'clickhouse', inherit_defaults = true } },
         providers = {
           clickhouse = { module = 'config.clickhouse' },
-          path = { module = 'config.path_completion', score_offset = -10 },
           lazydev = { module = 'lazydev.integrations.blink', score_offset = 100 },
         },
       },

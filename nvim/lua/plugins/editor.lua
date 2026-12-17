@@ -15,19 +15,13 @@ return {
   {
     'NMAC427/guess-indent.nvim',
     event = { 'BufReadPre', 'BufNewFile' },
-    opts = {
-      auto_cmd = true,
-      override_editorconfig = false,
-    },
+    opts = {},
   },
 
   {
     'nvim-treesitter/nvim-treesitter',
-    lazy = false,
     build = ':TSUpdate',
     config = function()
-      -- nvim-treesitter main (required on Neovim 0.12+) dropped the old
-      -- configs.setup / ensure_installed API.
       local langs = {
         'bash',
         'c',
@@ -35,7 +29,6 @@ return {
         'css',
         'dart',
         'diff',
-        'go',
         'html',
         'javascript',
         'json',
@@ -86,19 +79,5 @@ return {
   {
     'dkarter/bullets.vim',
     ft = { 'markdown', 'text' },
-  },
-
-  {
-    'MeanderingProgrammer/render-markdown.nvim',
-    dependencies = { 'nvim-treesitter/nvim-treesitter' },
-    ft = { 'markdown', 'Avante' },
-    opts = {
-      heading = { sign = false, icons = {}, backgrounds = {} },
-      code = { sign = false, language_icon = false, highlight = 'CursorLine' },
-      checkbox = { enabled = false },
-      bullet = { enabled = false },
-      link = { enabled = false },
-      quote = { enabled = false },
-    },
   },
 }

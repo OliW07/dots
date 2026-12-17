@@ -2,13 +2,11 @@ local M = {}
 function M.setup()
   local lint = require 'lint'
   lint.linters.cppcheck.args = vim.list_extend(vim.deepcopy(lint.linters.cppcheck.args), { '--suppress=unusedStructMember' })
-  lint.linters.staticcheck.append_fname = false -- Check the package from its directory, not one isolated file.
   lint.linters_by_ft = {
     python = { 'ruff' },
     lua = { 'selene' },
     c = { 'cppcheck' },
     cpp = { 'cppcheck' },
-    go = { 'staticcheck' },
     sh = { 'shellcheck' },
     bash = { 'shellcheck' },
     yaml = { 'yamllint' },
@@ -23,9 +21,6 @@ function M.setup()
         return
       end
       local ft = vim.bo[buf].filetype
-      if ft == 'go' and event.event ~= 'BufWritePost' then
-        return
-      end
       if (ft == 'c' or ft == 'cpp') and event.event == 'InsertLeave' then
         return
       end
@@ -68,7 +63,7 @@ function M.setup()
         end
         checked[buf] = tick
         vim.api.nvim_buf_call(buf, function()
-          lint.try_lint(available, { cwd = ft == 'go' and vim.fs.dirname(file) or root })
+          lint.try_lint(available, { cwd = root })
         end)
       end, 200)
     end,

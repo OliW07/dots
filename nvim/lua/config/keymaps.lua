@@ -3,16 +3,7 @@ vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open buffe
 vim.keymap.set('n', '<leader>Q', vim.diagnostic.open_float, { desc = 'Show diagnostic float' })
 vim.keymap.set('n', '<leader>xq', vim.diagnostic.setqflist, { desc = 'Open workspace diagnostic quickfix list' })
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
-
--- Open new editing windows to the right. Explicit :horizontal new still works.
-vim.cmd [[cnoreabbrev <expr> new (getcmdtype() == ':' && getcmdline() ==# 'new' && getcmdpos() == 4) ? 'vnew' : 'new']]
-vim.keymap.set('n', '<C-w>n', '<Cmd>vnew<CR>', { desc = 'New vertical window' })
-vim.keymap.set('n', '<C-w><C-n>', '<Cmd>vnew<CR>', { desc = 'New vertical window' })
-
-vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to left window' })
-vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to right window' })
-vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to lower window' })
-vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to upper window' })
+vim.keymap.set('n', '<leader>tt', '<cmd>botright 10split | terminal<CR><cmd>startinsert<CR>', { desc = 'Open terminal' })
 
 vim.keymap.set('n', '<S-h>', '<C-w><C-h>', { desc = 'Move focus to left window' })
 vim.keymap.set('n', '<S-l>', '<C-w><C-l>', { desc = 'Move focus to right window' })
@@ -30,22 +21,15 @@ vim.keymap.set('n', '<C-u>', '<C-u>zz', { desc = 'Scroll up and center' })
 vim.keymap.set('n', 'n', 'nzzzv', { desc = 'Next search result centered' })
 vim.keymap.set('n', 'N', 'Nzzzv', { desc = 'Prev search result centered' })
 
-vim.keymap.set('n', '<leader>mp', '<cmd>MarkdownPreviewToggle<CR>', { desc = 'Markdown preview toggle' })
-vim.keymap.set('n', '<leader>mn', '<cmd>noautocmd MarkdownPreviewStop<CR>', { desc = 'Markdown stop preview' })
-
-vim.keymap.set({ 'n', 'x' }, '<leader>y', '"+y', { desc = 'Yank to system clipboard' })
 vim.keymap.set('n', '<leader>Y', function()
   local path = vim.fn.expand '%:p'
   path = path:gsub('^%a[%w.+-]*://', '')
   vim.fn.setreg('+', path)
   vim.notify('Copied: ' .. path)
 end, { desc = 'Yank absolute file path' })
-vim.keymap.set({ 'n', 'x' }, '<leader>p', '"+p', { desc = 'Paste from system clipboard' })
 vim.keymap.set('n', '<leader>d', '"_d', { desc = 'Delete without yank' })
 vim.keymap.set('n', '<leader>D', '"_D', { desc = 'Delete line without yank' })
 vim.keymap.set({ 'n', 'x' }, '<leader>xc', '"_c', { desc = 'Change without yank' })
-
-vim.keymap.set('n', 'gp', '`[v`]', { desc = 'Select last pasted' })
 
 vim.keymap.set('n', '<leader>w', '<cmd>w<CR>', { desc = 'Save buffer' })
 vim.keymap.set('n', '<leader>bd', '<cmd>bd<CR>', { desc = 'Delete buffer' })
@@ -60,88 +44,15 @@ end, { desc = 'Find files in current directory' })
 vim.keymap.set('n', '<leader>fF', '<cmd>Telescope find_files<CR>', { desc = 'Find files in working directory' })
 vim.keymap.set('n', '<leader>fg', '<cmd>Telescope live_grep<CR>', { desc = 'Live grep' })
 vim.keymap.set('n', '<leader>fb', '<cmd>Telescope buffers<CR>', { desc = 'Find buffers' })
-vim.keymap.set('n', '<leader>fy', '<cmd>Telescope help_tags<CR>', { desc = 'Help tags' })
-vim.keymap.set('n', '<leader>fr', '<cmd>Telescope resume<CR>', { desc = 'Resume last search' })
-vim.keymap.set('n', '<leader>fc', '<cmd>Telescope colorscheme<CR>', { desc = 'Find colorschemes' })
 
 vim.keymap.set('n', '<leader>ch', '<cmd>CPPMan<CR>', { desc = 'CppRef pages' })
-
-vim.keymap.set('n', '<leader>gb', function()
-  require('gitsigns').blame_line()
-end, { desc = 'Git blame line' })
 
 vim.keymap.set('n', '<leader>gS', function()
   require('config.tasks').show_commit()
 end, { desc = 'Git show commit for current line' })
 
--- Git operations (fugitive)
-vim.keymap.set('n', '<leader>gs', '<cmd>G<CR>', { desc = 'Git status' })
 vim.keymap.set('n', '<leader>gl', '<cmd>G log<CR>', { desc = 'Git log' })
-vim.keymap.set('n', '<leader>gc', '<cmd>Git commit<CR>', { desc = 'Git commit' })
-vim.keymap.set('n', '<leader>gp', '<cmd>Git pull<CR>', { desc = 'Git pull' })
-vim.keymap.set('n', '<leader>gP', '<cmd>Git push<CR>', { desc = 'Git push' })
-vim.keymap.set('n', '<leader>gF', '<cmd>Git fetch<CR>', { desc = 'Git fetch' })
 
 vim.keymap.set('n', '<leader>r', function()
   require('config.tasks').file_action()
 end, { desc = 'Run, build or debug' })
-vim.keymap.set('n', '<leader>F', function()
-  require('config.tasks').format_project()
-end, { desc = 'Format C/C++ project' })
-
--- :qm is :qa without leaving Neovim -- one Oil window stays. :qm! discards.
-local function quit_most(bang)
-  if not bang then
-    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-      if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].modified then
-        vim.notify('No write since last change (:qm! to discard)', vim.log.levels.ERROR)
-        return
-      end
-    end
-  end
-
-  if package.loaded.diffview then
-    pcall(vim.cmd.DiffviewClose)
-  end
-
-  for _, win in ipairs(vim.api.nvim_list_wins()) do
-    local cfg = vim.api.nvim_win_get_config(win)
-    if cfg.relative ~= '' then
-      pcall(vim.api.nvim_win_close, win, true)
-    end
-  end
-  if #vim.api.nvim_list_tabpages() > 1 then
-    pcall(vim.cmd, 'tabonly!')
-  end
-  if #vim.api.nvim_tabpage_list_wins(0) > 1 then
-    pcall(vim.cmd, 'only!')
-  end
-
-  local keep
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].filetype == 'oil' then
-      keep = buf
-      break
-    end
-  end
-  if keep then
-    vim.api.nvim_set_current_buf(keep)
-  else
-    local ok_oil, oil = pcall(require, 'oil')
-    if ok_oil then
-      oil.open()
-      keep = vim.api.nvim_get_current_buf()
-    end
-  end
-
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if buf ~= keep and vim.api.nvim_buf_is_valid(buf) then
-      pcall(vim.api.nvim_buf_delete, buf, { force = true })
-    end
-  end
-end
-
-vim.api.nvim_create_user_command('Qm', function(opts)
-  quit_most(opts.bang)
-end, { bang = true, desc = 'Quit all windows except the file tree' })
-vim.cmd [[cnoreabbrev <expr> qm (getcmdtype() == ':' && getcmdline() ==# 'qm') ? 'Qm' : 'qm']]

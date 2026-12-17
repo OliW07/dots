@@ -1,8 +1,3 @@
-local frequent = {}
-for _, key in ipairs { 'gg', 'gd', 'gq', 'gj', 'gk', 'gv', 'gf', 'zz', 'za', 'zo', 'zc', '[c', ']c' } do
-  frequent[key] = true
-end
-
 return {
   {
     'nvim-telescope/telescope.nvim',
@@ -30,7 +25,6 @@ return {
             theme = 'dropdown',
             previewer = false,
             layout_config = { width = 0.9, height = 0.7 },
-            path_display = { 'relative' },
           },
         },
         defaults = {
@@ -49,12 +43,7 @@ return {
           },
         },
         extensions = {
-          fzf = {
-            fuzzy = true,
-            override_generic_sorter = true,
-            override_file_sorter = true,
-            case_mode = 'ignore_case',
-          },
+          fzf = { case_mode = 'ignore_case' },
           ['ui-select'] = { require('telescope.themes').get_dropdown() },
         },
       }
@@ -76,38 +65,23 @@ return {
       preset = 'modern',
       icons = { mappings = false, breadcrumb = '/', separator = ' ' },
       replace = { key = { { '<Space>', 'Space' } } },
-      triggers = { { '<auto>', mode = 'nxso' }, { '<C-x>', mode = 'i' } },
-      -- Keep live mappings and everyday native commands on the first page.
-      sort = { 'local', 'order', function(item)
-        return (item.keymap or frequent[item.node.keys]) and 0 or 1
-      end, 'group', 'alphanum', 'mod' },
       spec = {
-        require 'config.which_key',
-        { '<leader>?', '<cmd>help index<CR>', desc = 'Full built-in command index' },
         { '<leader>f', group = 'Find' },
-        { '<leader>t', group = 'Toggle' },
-        { '<leader>h', group = 'Git hunk',    mode = { 'n', 'v' } },
+        { '<leader>t', group = 'Terminal' },
+        { '<leader>h', group = 'Harpoon' },
         { '<leader>g', group = 'Git' },
       },
     },
   },
   {
-    "simonwinther/cppman.nvim",
-    version = "*",
-    cmd = "CPPMan",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "nvim-telescope/telescope.nvim",
-    },
-    opts = {
-      picker = {
-        provider = "telescope",
-      },
-    },
+    'simonwinther/cppman.nvim',
+    version = '*',
+    cmd = 'CPPMan',
+    dependencies = { 'nvim-lua/plenary.nvim', 'nvim-telescope/telescope.nvim' },
+    opts = { picker = { provider = 'telescope' } },
   },
   {
     'sainnhe/everforest',
-    lazy = false,
     priority = 1000,
     config = function()
       vim.o.background = 'dark'
@@ -156,9 +130,6 @@ return {
     build = function()
       vim.fn['mkdp#util#install']()
     end,
-    config = function()
-      vim.g.mkdp_auto_close = 1
-    end,
   },
 
   {
@@ -178,34 +149,6 @@ return {
         ['gy'] = 'actions.yank_entry',
       },
     },
-    config = function(_, opts)
-      require('oil').setup(opts)
-      local stdin = false
-      vim.api.nvim_create_autocmd('StdinReadPre', {
-        once = true,
-        callback = function()
-          stdin = true
-        end,
-      })
-      vim.api.nvim_create_autocmd('VimEnter', {
-        once = true,
-        callback = function()
-          vim.schedule(function()
-            if
-                not stdin
-                and vim.fn.argc() == 0
-                and vim.bo.buftype == ''
-                and not vim.bo.modified
-                and vim.api.nvim_buf_get_name(0) == ''
-                and vim.api.nvim_buf_line_count(0) == 1
-                and vim.api.nvim_buf_get_lines(0, 0, 1, false)[1] == ''
-            then
-              require('oil').open()
-            end
-          end)
-        end,
-      })
-    end,
   },
 
   {
@@ -243,26 +186,6 @@ return {
     end,
   },
 
-  {
-    'akinsho/toggleterm.nvim',
-    cmd = { 'ToggleTerm', 'TermExec' },
-    opts = {
-      size = 10,
-      open_mapping = '<C-\\>',
-      hide_numbers = true,
-      shade_filetypes = {},
-      shade_terminals = true,
-      shading_factor = 0,
-      start_in_insert = true,
-      persist_size = true,
-      direction = 'horizontal',
-      close_on_exit = true,
-    },
-    keys = {
-      { '<C-\\>',     '<Cmd>ToggleTerm<CR>', desc = 'Toggle terminal' },
-      { '<leader>tt', '<Cmd>ToggleTerm<CR>', desc = 'Toggle terminal' },
-    },
-  },
   {
     'ThePrimeagen/harpoon',
     branch = 'harpoon2',
