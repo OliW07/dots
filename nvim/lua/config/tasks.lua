@@ -1,10 +1,6 @@
 local M = {}
 local run_terminals = {}
 
-function M.jobs()
-  return vim.uv.available_parallelism and vim.uv.available_parallelism() or math.max(1, #(vim.uv.cpu_info() or {}))
-end
-
 local function project_path()
   if vim.bo.filetype == 'oil' then
     return require('oil').get_current_dir()
@@ -27,35 +23,27 @@ function M.save_project(root)
 end
 
 local function cmake_root()
-  local path = project_path() or vim.fn.getcwd()
   local cwd = vim.fn.getcwd()
   local selected = vim.fs.abspath(require('cmake-tools').get_config().cwd)
   if selected ~= cwd and vim.fn.filereadable(selected .. '/CMakeLists.txt') == 1 then
     return selected -- :CMakeSelectCwd sets the plugin's source directory directly.
   end
-  local nearest = vim.fs.root(path, 'CMakeLists.txt')
-  if not nearest then
-    return
-  end
-  local boundary = vim.fs.root(nearest, '.git')
-  local root = nearest
-  local dir = nearest
-  while dir do
-    if vim.fn.filereadable(dir .. '/CMakeLists.txt') == 1 then
-      root = dir
-      if
-        (dir == cwd and vim.fn.haslocaldir(-1, 0) == 2)
-        or vim.fn.filereadable(dir .. '/CMakePresets.json') == 1
-        or vim.fn.filereadable(dir .. '/CMakeUserPresets.json') == 1
-      then
-        break
-      end
-    end
-    local parent = vim.fs.dirname(dir)
-    if dir == boundary or dir == parent then
+  -- Nested CMakeLists normally belong to the outer build in this repository.
+  local path = project_path() or cwd
+  local boundary = vim.fs.root(path, '.git')
+  local root
+  for _, file in ipairs(vim.fs.find('CMakeLists.txt', {
+    path = vim.fn.isdirectory(path) == 1 and path or vim.fs.dirname(path),
+    upward = true,
+    stop = boundary and vim.fs.dirname(boundary),
+    limit = math.huge,
+  })) do
+    root = vim.fs.dirname(file)
+    if (root == cwd and vim.fn.haslocaldir(-1, 0) == 2)
+      or vim.fn.filereadable(root .. '/CMakePresets.json') == 1
+      or vim.fn.filereadable(root .. '/CMakeUserPresets.json') == 1 then
       break
     end
-    dir = parent
   end
   return root
 end

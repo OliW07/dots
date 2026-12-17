@@ -1,3 +1,7 @@
+local function cmake(command)
+  return function() require('config.tasks').cmake(command) end
+end
+
 return {
   {
     'mfussenegger/nvim-dap',
@@ -36,13 +40,11 @@ return {
   {
     'Civitasv/cmake-tools.nvim',
     dependencies = { 'nvim-lua/plenary.nvim' },
-    lazy = true,
     cmd = {
       'CMakeGenerate',
       'CMakeBuild',
       'CMakeRun',
       'CMakeDebug',
-      'CMakeRunTest',
       'CMakeSelectBuildType',
       'CMakeSelectBuildTarget',
       'CMakeSelectLaunchTarget',
@@ -50,93 +52,31 @@ return {
       'CMakeSelectBuildDir',
     },
     keys = {
-      {
-        '<leader>cc',
-        function()
-          require('config.tasks').cmake 'CMakeGenerate'
-        end,
-        desc = 'CMake configure',
-      },
-      {
-        '<leader>cg',
-        function()
-          require('config.tasks').cmake 'CMakeGenerate'
-        end,
-        desc = 'CMake generate',
-      },
-      {
-        '<leader>cb',
-        function()
-          require('config.tasks').cmake 'CMakeBuild'
-        end,
-        desc = 'CMake build',
-      },
-      {
-        '<leader>cr',
-        function()
-          require('config.tasks').cmake 'CMakeRun'
-        end,
-        desc = 'CMake run',
-      },
-      {
-        '<leader>cd',
-        function()
-          require('config.tasks').cmake 'CMakeDebug'
-        end,
-        desc = 'CMake debug',
-      },
-      {
-        '<leader>ct',
-        function()
-          require('config.tasks').cmake 'CMakeSelectBuildType'
-        end,
-        desc = 'Select build type',
-      },
-      {
-        '<leader>cs',
-        function()
-          require('config.tasks').cmake 'CMakeSelectBuildTarget'
-        end,
-        desc = 'Select build target',
-      },
-      {
-        '<leader>cT',
-        function()
-          require('config.tasks').cmake 'CMakeRunTest'
-        end,
-        desc = 'CMake tests',
-      },
-      {
-        '<leader>cl',
-        function()
-          require('config.tasks').cmake 'CMakeSelectLaunchTarget'
-        end,
-        desc = 'Select launch target',
-      },
+      { '<leader>cc', cmake 'CMakeGenerate', desc = 'CMake configure' },
+      { '<leader>cb', cmake 'CMakeBuild', desc = 'CMake build' },
+      { '<leader>cr', cmake 'CMakeRun', desc = 'CMake run' },
+      { '<leader>cd', cmake 'CMakeDebug', desc = 'CMake debug' },
+      { '<leader>ct', cmake 'CMakeSelectBuildType', desc = 'Select build type' },
+      { '<leader>cs', cmake 'CMakeSelectBuildTarget', desc = 'Select build target' },
+      { '<leader>cl', cmake 'CMakeSelectLaunchTarget', desc = 'Select launch target' },
     },
-    config = function(_, opts)
-      local cmake = require 'cmake-tools'
+    config = function()
+      local tools = require 'cmake-tools'
       -- The pinned executor and runner call this hook unconditionally before spawning.
       require('cmake-tools.utils').save_all_named_buffers = function()
-        require('config.tasks').save_project(cmake.get_config().cwd)
+        require('config.tasks').save_project(tools.get_config().cwd)
       end
-      cmake.setup(opts)
-    end,
-    opts = function()
-      local mac = vim.fn.has 'mac' == 1
-      return {
+      local dap = { type = 'lldb' }
+      if vim.fn.has 'mac' == 1 then
+        -- Apple's LLDB can time out attaching through the terminal launcher.
+        dap.runInTerminal = false
+        dap.console = 'internalConsole'
+      end
+      tools.setup {
         cmake_build_directory = 'build',
         cmake_regenerate_on_save = false,
-        cmake_generate_options = { '-DCMAKE_EXPORT_COMPILE_COMMANDS=1' },
-        cmake_build_args = { '-j', tostring(require('config.tasks').jobs()) },
-        cmake_executor = { name = 'quickfix', opts = {} },
-        cmake_runner = { name = 'terminal' },
-        cmake_dap_configuration = {
-          type = 'lldb',
-          -- Apple's LLDB can time out attaching through the terminal launcher.
-          runInTerminal = not mac,
-          console = mac and 'internalConsole' or 'integratedTerminal',
-        },
+        cmake_build_options = { '-j', tostring(vim.uv.available_parallelism()) },
+        cmake_dap_configuration = dap,
       }
     end,
   },
