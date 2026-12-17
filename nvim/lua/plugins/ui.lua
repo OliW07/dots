@@ -7,7 +7,7 @@ return {
   {
     'nvim-telescope/telescope.nvim',
     commit = '5255aa2',
-    cmd = 'Telescope',
+    lazy = false,
     dependencies = {
       'nvim-lua/plenary.nvim',
       {
@@ -34,6 +34,8 @@ return {
           },
         },
         defaults = {
+          sorting_strategy = 'ascending',
+          layout_config = { horizontal = { prompt_position = 'top' } },
           file_ignore_patterns = { '^node_modules/', '/node_modules/', '^%.git/', '/%.git/', '^dist/', '/dist/', '^build/', '/build/', '^target/', '/target/' },
           mappings = {
             i = {
@@ -62,7 +64,7 @@ return {
           'Telescope native sorter unavailable. Check :Lazy build telescope-fzf-native.nvim. ' .. tostring(err),
           vim.log.levels.WARN)
       end
-      pcall(require('telescope').load_extension, 'ui-select')
+      require('telescope').load_extension 'ui-select'
     end,
   },
 
@@ -71,6 +73,7 @@ return {
     event = 'VimEnter',
     opts = {
       delay = 300,
+      preset = 'modern',
       icons = { mappings = false, breadcrumb = '/', separator = ' ' },
       replace = { key = { { '<Space>', 'Space' } } },
       triggers = { { '<auto>', mode = 'nxso' }, { '<C-x>', mode = 'i' } },
@@ -109,6 +112,7 @@ return {
     config = function()
       vim.o.background = 'dark'
       vim.g.everforest_transparent_background = 2
+      vim.g.everforest_float_style = 'blend'
       vim.g.everforest_ui_contrast = 'high'
       vim.g.everforest_disable_italic_comment = 1
       vim.g.everforest_colors_override = {
@@ -133,6 +137,16 @@ return {
         purple = { '#c1b0a1', '145' },
       }
       vim.cmd.colorscheme 'everforest'
+      -- Match the file picker's transparent surface, muted frame and selection.
+      vim.cmd [[
+        highlight! link Pmenu NormalFloat
+        highlight! link PmenuExtra FloatBorder
+        highlight! link PmenuSel TelescopeSelection
+        highlight! link FloatTitle FloatBorder
+        highlight! link BlinkCmpMenuBorder FloatBorder
+        highlight! link BlinkCmpDocBorder FloatBorder
+        highlight! link BlinkCmpSignatureHelpBorder FloatBorder
+      ]]
     end,
   },
 
@@ -269,7 +283,6 @@ return {
           end
         end
 
-        require 'telescope' -- Load the configured Telescope picker for vim.ui.select.
         vim.ui.select(slots, {
           prompt = 'Harpoon files',
           format_item = function(slot) return list:get(slot).value end,

@@ -1,9 +1,4 @@
 local M = {}
-local function telescope(name)
-  return function()
-    require('telescope.builtin')[name]()
-  end
-end
 
 function M.setup()
   local highlight_group = vim.api.nvim_create_augroup('lsp-highlight', { clear = true })
@@ -17,13 +12,14 @@ function M.setup()
       map('grn', vim.lsp.buf.rename, 'Rename')
       map('gra', vim.lsp.buf.code_action, 'Code action', { 'n', 'x' })
       map('grr', vim.lsp.buf.references, 'References')
-      map('gri', telescope 'lsp_implementations', 'Implementation')
-      map('gd', telescope 'lsp_definitions', 'Definition')
-      map('grd', telescope 'lsp_definitions', 'Definition')
+      local telescope = require 'telescope.builtin'
+      map('gri', telescope.lsp_implementations, 'Implementation')
+      map('gd', telescope.lsp_definitions, 'Definition')
+      map('grd', telescope.lsp_definitions, 'Definition')
       map('grD', vim.lsp.buf.declaration, 'Declaration')
-      map('gO', telescope 'lsp_document_symbols', 'Document symbols')
-      map('gW', telescope 'lsp_dynamic_workspace_symbols', 'Workspace symbols')
-      map('grt', telescope 'lsp_type_definitions', 'Type definition')
+      map('gO', telescope.lsp_document_symbols, 'Document symbols')
+      map('gW', telescope.lsp_dynamic_workspace_symbols, 'Workspace symbols')
+      map('grt', telescope.lsp_type_definitions, 'Type definition')
       map('gK', vim.lsp.buf.hover, 'Hover documentation')
       local client = vim.lsp.get_client_by_id(event.data.client_id)
       if client and client:supports_method('textDocument/documentHighlight', buf) then
@@ -63,7 +59,7 @@ function M.setup()
   })
   vim.diagnostic.config {
     severity_sort = true,
-    float = { border = 'rounded', source = 'if_many' },
+    float = { source = 'if_many' },
     underline = { severity = vim.diagnostic.severity.ERROR },
     virtual_text = {
       source = 'if_many',

@@ -17,9 +17,7 @@ assert(vim.fn.maparg('<space>ff', 'n', false, true).desc == 'Find files in curre
 assert(vim.fn.maparg('<space>fF', 'n', false, true).desc == 'Find files in working directory')
 assert(vim.fn.maparg('<space>Y', 'n', false, true).desc == 'Yank absolute file path')
 assert(not package.loaded.conform, 'formatting must not load before first use/save')
-assert(not package.loaded['telescope.builtin'], 'Telescope must not load on startup')
 lazy.load { plugins = { 'nvim-lspconfig' } }
-assert(not package.loaded['telescope.builtin'], 'LSP setup must not eagerly load Telescope')
 assert(vim.deep_equal(vim.lsp.config.clangd.capabilities.general.positionEncodings, { 'utf-8', 'utf-16' }), 'preserve upstream Clangd encoding negotiation')
 assert(vim.deep_equal(vim.lsp.config.clangd.init_options.fallbackFlags, { '-std=c++23' }), 'use C++23 only for fallback compilation commands')
 assert(not vim.lsp.is_enabled 'sql_schema', 'SQL schema tooling belongs only on mac-work')
