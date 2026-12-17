@@ -18,9 +18,8 @@ return {
       'saghen/blink.cmp',
       'sr-tream/clangd-preamble.nvim',
     },
-    config = function()
-      require('config.lsp').setup()
-    end,
+    main = 'config.lsp',
+    opts = {},
   },
 
   {

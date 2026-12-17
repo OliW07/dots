@@ -74,18 +74,11 @@ return {
     },
   },
   {
-    "simonwinther/cppman.nvim",
-    version = "*",
-    cmd = "CPPMan",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "nvim-telescope/telescope.nvim",
-    },
-    opts = {
-      picker = {
-        provider = "telescope",
-      },
-    },
+    'simonwinther/cppman.nvim',
+    version = '*',
+    cmd = 'CPPMan',
+    dependencies = { 'nvim-lua/plenary.nvim', 'nvim-telescope/telescope.nvim' },
+    opts = { picker = { provider = 'telescope' } },
   },
   {
     'sainnhe/everforest',

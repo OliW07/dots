@@ -32,12 +32,7 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-require('lazy').setup({
-  require 'plugins.lsp',
-  require 'plugins.ui',
-  require 'plugins.tools',
-  require 'plugins.editor',
-}, {
+require('lazy').setup('plugins', {
   ui = { border = vim.o.winborder },
 })
 
