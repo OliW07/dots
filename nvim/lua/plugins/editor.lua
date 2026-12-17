@@ -15,19 +15,13 @@ return {
   {
     'NMAC427/guess-indent.nvim',
     event = { 'BufReadPre', 'BufNewFile' },
-    opts = {
-      auto_cmd = true,
-      override_editorconfig = false,
-    },
+    opts = {},
   },
 
   {
     'nvim-treesitter/nvim-treesitter',
-    lazy = false,
     build = ':TSUpdate',
     config = function()
-      -- nvim-treesitter main (required on Neovim 0.12+) dropped the old
-      -- configs.setup / ensure_installed API.
       local langs = {
         'bash',
         'c',

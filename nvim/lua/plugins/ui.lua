@@ -25,7 +25,6 @@ return {
             theme = 'dropdown',
             previewer = false,
             layout_config = { width = 0.9, height = 0.7 },
-            path_display = { 'relative' },
           },
         },
         defaults = {
@@ -44,12 +43,7 @@ return {
           },
         },
         extensions = {
-          fzf = {
-            fuzzy = true,
-            override_generic_sorter = true,
-            override_file_sorter = true,
-            case_mode = 'ignore_case',
-          },
+          fzf = { case_mode = 'ignore_case' },
           ['ui-select'] = { require('telescope.themes').get_dropdown() },
         },
       }
@@ -95,7 +89,6 @@ return {
   },
   {
     'sainnhe/everforest',
-    lazy = false,
     priority = 1000,
     config = function()
       vim.o.background = 'dark'
