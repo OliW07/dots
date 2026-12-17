@@ -71,7 +71,6 @@ function M.setup()
     'bashls',
     'marksman',
     'clangd',
-    'gopls',
     'tailwindcss',
     'biome',
     'eslint',

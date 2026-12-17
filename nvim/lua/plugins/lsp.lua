@@ -62,7 +62,6 @@ return {
           yaml = { 'prettier' },
           rust = { 'rustfmt' },
           dart = { 'dart_format' },
-          go = { 'gofumpt' },
         },
       }
     end,

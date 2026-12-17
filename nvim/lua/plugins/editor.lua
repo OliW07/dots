@@ -29,7 +29,6 @@ return {
         'css',
         'dart',
         'diff',
-        'go',
         'html',
         'javascript',
         'json',

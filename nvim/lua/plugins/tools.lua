@@ -12,8 +12,8 @@ return {
       ensure_installed = {
         'lua-language-server', 'typescript-language-server', 'json-lsp', 'yaml-language-server',
         'html-lsp', 'css-lsp', 'bash-language-server', 'marksman', 'clangd', 'pyright',
-        'gopls', 'tailwindcss-language-server', 'biome', 'eslint-lsp',
-        'prettier', 'stylua', 'ruff', 'shellcheck', 'goimports', 'gofumpt', 'staticcheck',
+        'tailwindcss-language-server', 'biome', 'eslint-lsp',
+        'prettier', 'stylua', 'ruff', 'shellcheck',
         'selene', 'yamllint', 'clang-format', 'debugpy',
       },
     },
