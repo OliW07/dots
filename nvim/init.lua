@@ -37,7 +37,6 @@ require('lazy').setup({
   require 'plugins.ui',
   require 'plugins.tools',
   require 'plugins.editor',
-  require 'plugins.work',
 }, {
   ui = { border = vim.o.winborder },
 })
