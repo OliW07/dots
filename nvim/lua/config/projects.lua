@@ -4,7 +4,7 @@ local tsserver_path = 'node_modules/typescript/lib/tsserver.js'
 
 -- A ts_ls client has one SDK. Give packages with their own SDK distinct clients.
 function M.typescript_root(buf, workspace)
-  local path = vim.b[buf].review_lsp_path or vim.api.nvim_buf_get_name(buf)
+  local path = vim.api.nvim_buf_get_name(buf)
   for dir in vim.fs.parents(path) do
     if not vim.fs.relpath(workspace, dir) then
       break

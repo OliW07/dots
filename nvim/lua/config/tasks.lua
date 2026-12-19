@@ -5,7 +5,7 @@ local function project_path()
   if vim.bo.filetype == 'oil' then
     return require('oil').get_current_dir()
   end
-  local path = vim.b.review_lsp_path or vim.api.nvim_buf_get_name(0)
+  local path = vim.api.nvim_buf_get_name(0)
   if path ~= '' and not path:match '^%a[%w+.-]*://' then
     return path
   end
