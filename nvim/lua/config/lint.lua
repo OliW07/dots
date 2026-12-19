@@ -1,7 +1,8 @@
 local M = {}
 function M.setup()
   local lint = require 'lint'
-  lint.linters.cppcheck.args = vim.list_extend(vim.deepcopy(lint.linters.cppcheck.args), { '--suppress=unusedStructMember' })
+  lint.linters.cppcheck.args = vim.list_extend(vim.deepcopy(lint.linters.cppcheck.args),
+    { '--suppress=unusedStructMember', '--check-level=exhaustive' })
   lint.linters_by_ft = {
     python = { 'ruff' },
     lua = { 'selene' },
@@ -75,4 +76,5 @@ function M.setup()
     end,
   })
 end
+
 return M
