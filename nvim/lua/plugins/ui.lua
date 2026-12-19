@@ -1,22 +1,8 @@
 return {
   {
     'nvim-telescope/telescope.nvim',
-    commit = '5255aa2',
+    branch = 'next',
     lazy = false,
-    dependencies = {
-      'nvim-lua/plenary.nvim',
-      {
-        'nvim-telescope/telescope-fzf-native.nvim',
-        build = vim.fn.executable 'cmake' == 1
-            and { 'cmake -S . -B build -DCMAKE_BUILD_TYPE=Release',
-              'cmake --build build --config Release --target install' }
-            or 'make',
-        cond = function()
-          return vim.fn.executable 'cmake' == 1 or vim.fn.executable 'make' == 1
-        end,
-      },
-      { 'nvim-telescope/telescope-ui-select.nvim' },
-    },
     config = function()
       local actions = require 'telescope.actions'
       local function quickfix(action)
@@ -38,6 +24,9 @@ return {
             previewer = false,
             layout_config = { width = 0.9, height = 0.7 },
           },
+          ui_select = {
+            theme = 'dropdown',
+          },
         },
         defaults = {
           sorting_strategy = 'ascending',
@@ -51,18 +40,8 @@ return {
             }),
           },
         },
-        extensions = {
-          fzf = { case_mode = 'ignore_case' },
-          ['ui-select'] = { require('telescope.themes').get_dropdown() },
-        },
       }
-      local ok, err = pcall(require('telescope').load_extension, 'fzf')
-      if not ok then
-        vim.notify_once(
-          'Telescope native sorter unavailable. Check :Lazy build telescope-fzf-native.nvim. ' .. tostring(err),
-          vim.log.levels.WARN)
-      end
-      require('telescope').load_extension 'ui-select'
+      vim.ui.select = require('telescope').ui_select
     end,
   },
 
