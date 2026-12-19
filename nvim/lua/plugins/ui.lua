@@ -18,10 +18,17 @@ return {
       { 'nvim-telescope/telescope-ui-select.nvim' },
     },
     config = function()
-      local function append_to_quickfix(prompt_bufnr)
-        require('telescope.actions').add_to_qflist(prompt_bufnr)
-        require('telescope.builtin').quickfix()
+      local actions = require 'telescope.actions'
+      local function quickfix(action)
+        return function(prompt_bufnr)
+          action(prompt_bufnr)
+          require('telescope.builtin').quickfix()
+        end
       end
+      local quickfix_maps = {
+        ['<leader>qa'] = quickfix(actions.add_to_qflist),
+        ['<leader>qr'] = quickfix(actions.send_to_qflist),
+      }
 
       require('telescope').setup {
         pickers = {
@@ -37,16 +44,11 @@ return {
           layout_config = { horizontal = { prompt_position = 'top' } },
           file_ignore_patterns = { '^node_modules/', '/node_modules/', '^%.git/', '/%.git/', '^dist/', '/dist/', '^build/', '/build/', '^target/', '/target/' },
           mappings = {
-            n = { ['<C-S-q>'] = append_to_quickfix },
-            i = {
-              ['<C-S-q>'] = append_to_quickfix,
+            n = quickfix_maps,
+            i = vim.tbl_extend('force', quickfix_maps, {
               ['<C-j>'] = 'move_selection_next',
               ['<C-k>'] = 'move_selection_previous',
-              ['<C-q>'] = function(...)
-                require('telescope.actions').send_to_qflist(...)
-                require('telescope.builtin').quickfix()
-              end,
-            },
+            }),
           },
         },
         extensions = {
