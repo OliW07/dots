@@ -16,7 +16,6 @@ return {
       { 'mason-org/mason.nvim', opts = {} },
       { 'j-hui/fidget.nvim', opts = { progress = { display = { progress_icon = '', done_icon = '' } } } },
       'saghen/blink.cmp',
-      'sr-tream/clangd-preamble.nvim',
     },
     main = 'config.lsp',
     opts = {},
