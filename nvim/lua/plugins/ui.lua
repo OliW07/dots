@@ -18,6 +18,11 @@ return {
       { 'nvim-telescope/telescope-ui-select.nvim' },
     },
     config = function()
+      local function append_to_quickfix(prompt_bufnr)
+        require('telescope.actions').add_to_qflist(prompt_bufnr)
+        require('telescope.builtin').quickfix()
+      end
+
       require('telescope').setup {
         pickers = {
           find_files = {
@@ -32,7 +37,9 @@ return {
           layout_config = { horizontal = { prompt_position = 'top' } },
           file_ignore_patterns = { '^node_modules/', '/node_modules/', '^%.git/', '/%.git/', '^dist/', '/dist/', '^build/', '/build/', '^target/', '/target/' },
           mappings = {
+            n = { ['<C-S-q>'] = append_to_quickfix },
             i = {
+              ['<C-S-q>'] = append_to_quickfix,
               ['<C-j>'] = 'move_selection_next',
               ['<C-k>'] = 'move_selection_previous',
               ['<C-q>'] = function(...)
