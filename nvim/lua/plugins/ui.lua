@@ -1,22 +1,8 @@
 return {
   {
     'nvim-telescope/telescope.nvim',
-    commit = '5255aa2',
+    branch = 'next',
     lazy = false,
-    dependencies = {
-      'nvim-lua/plenary.nvim',
-      {
-        'nvim-telescope/telescope-fzf-native.nvim',
-        build = vim.fn.executable 'cmake' == 1
-            and { 'cmake -S . -B build -DCMAKE_BUILD_TYPE=Release',
-              'cmake --build build --config Release --target install' }
-            or 'make',
-        cond = function()
-          return vim.fn.executable 'cmake' == 1 or vim.fn.executable 'make' == 1
-        end,
-      },
-      { 'nvim-telescope/telescope-ui-select.nvim' },
-    },
     config = function()
       local actions = require 'telescope.actions'
       local function quickfix(action)
@@ -38,6 +24,9 @@ return {
             previewer = false,
             layout_config = { width = 0.9, height = 0.7 },
           },
+          ui_select = {
+            theme = 'dropdown',
+          },
         },
         defaults = {
           sorting_strategy = 'ascending',
@@ -51,18 +40,8 @@ return {
             }),
           },
         },
-        extensions = {
-          fzf = { case_mode = 'ignore_case' },
-          ['ui-select'] = { require('telescope.themes').get_dropdown() },
-        },
       }
-      local ok, err = pcall(require('telescope').load_extension, 'fzf')
-      if not ok then
-        vim.notify_once(
-          'Telescope native sorter unavailable. Check :Lazy build telescope-fzf-native.nvim. ' .. tostring(err),
-          vim.log.levels.WARN)
-      end
-      require('telescope').load_extension 'ui-select'
+      vim.ui.select = require('telescope').ui_select
     end,
   },
 
@@ -77,7 +56,6 @@ return {
       spec = {
         { '<leader>f', group = 'Find' },
         { '<leader>t', group = 'Terminal' },
-        { '<leader>h', group = 'Harpoon' },
         { '<leader>g', group = 'Git' },
       },
     },
@@ -164,7 +142,7 @@ return {
     'sindrets/diffview.nvim',
     cmd = { 'DiffviewOpen', 'DiffviewClose', 'DiffviewFileHistory' },
     keys = {
-      { '<leader>gd', '<Cmd>DiffviewOpen<CR>',        desc = 'Diff view' },
+      { '<leader>gd', '<Cmd>DiffviewOpen<CR>', desc = 'Diff view' },
       { '<leader>gh', '<Cmd>DiffviewFileHistory<CR>', desc = 'File history' },
     },
     opts = function()
@@ -183,45 +161,15 @@ return {
         keymaps = {
           -- L is <S-l>, which we use to move focus to the right window.
           file_panel = {
-            { 'n', 'L',  false },
+            { 'n', 'L', false },
             { 'n', 'gL', actions.open_commit_log, { desc = 'Open the commit log panel' } },
           },
           file_history_panel = {
-            { 'n', 'L',  false },
+            { 'n', 'L', false },
             { 'n', 'gL', actions.open_commit_log, { desc = 'Show commit details' } },
           },
         },
       }
-    end,
-  },
-
-  {
-    'ThePrimeagen/harpoon',
-    branch = 'harpoon2',
-    dependencies = { 'nvim-lua/plenary.nvim' },
-    config = function()
-      local harpoon = require 'harpoon'
-      harpoon:setup()
-
-      vim.keymap.set('n', '<leader>ha', function() harpoon:list():add() end, { desc = 'Add file to Harpoon' })
-      vim.keymap.set('n', '<leader>hr', function() harpoon:list():remove() end,
-        { desc = 'Remove current file from Harpoon' })
-      vim.keymap.set('n', '<leader>hf', function()
-        local list = harpoon:list()
-        local slots = {}
-        for slot = 1, list:length() do
-          if list:get(slot) then
-            table.insert(slots, slot)
-          end
-        end
-
-        vim.ui.select(slots, {
-          prompt = 'Harpoon files',
-          format_item = function(slot) return list:get(slot).value end,
-        }, function(slot)
-          if slot then list:select(slot) end
-        end)
-      end, { desc = 'Find Harpoon file' })
     end,
   },
 }
