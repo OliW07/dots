@@ -56,7 +56,6 @@ return {
       spec = {
         { '<leader>f', group = 'Find' },
         { '<leader>t', group = 'Terminal' },
-        { '<leader>h', group = 'Harpoon' },
         { '<leader>g', group = 'Git' },
       },
     },
@@ -143,7 +142,7 @@ return {
     'sindrets/diffview.nvim',
     cmd = { 'DiffviewOpen', 'DiffviewClose', 'DiffviewFileHistory' },
     keys = {
-      { '<leader>gd', '<Cmd>DiffviewOpen<CR>',        desc = 'Diff view' },
+      { '<leader>gd', '<Cmd>DiffviewOpen<CR>', desc = 'Diff view' },
       { '<leader>gh', '<Cmd>DiffviewFileHistory<CR>', desc = 'File history' },
     },
     opts = function()
@@ -162,45 +161,15 @@ return {
         keymaps = {
           -- L is <S-l>, which we use to move focus to the right window.
           file_panel = {
-            { 'n', 'L',  false },
+            { 'n', 'L', false },
             { 'n', 'gL', actions.open_commit_log, { desc = 'Open the commit log panel' } },
           },
           file_history_panel = {
-            { 'n', 'L',  false },
+            { 'n', 'L', false },
             { 'n', 'gL', actions.open_commit_log, { desc = 'Show commit details' } },
           },
         },
       }
-    end,
-  },
-
-  {
-    'ThePrimeagen/harpoon',
-    branch = 'harpoon2',
-    dependencies = { 'nvim-lua/plenary.nvim' },
-    config = function()
-      local harpoon = require 'harpoon'
-      harpoon:setup()
-
-      vim.keymap.set('n', '<leader>ha', function() harpoon:list():add() end, { desc = 'Add file to Harpoon' })
-      vim.keymap.set('n', '<leader>hr', function() harpoon:list():remove() end,
-        { desc = 'Remove current file from Harpoon' })
-      vim.keymap.set('n', '<leader>hf', function()
-        local list = harpoon:list()
-        local slots = {}
-        for slot = 1, list:length() do
-          if list:get(slot) then
-            table.insert(slots, slot)
-          end
-        end
-
-        vim.ui.select(slots, {
-          prompt = 'Harpoon files',
-          format_item = function(slot) return list:get(slot).value end,
-        }, function(slot)
-          if slot then list:select(slot) end
-        end)
-      end, { desc = 'Find Harpoon file' })
     end,
   },
 }
