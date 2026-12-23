@@ -115,6 +115,9 @@ function M.setup()
       capabilities = name == 'clangd' and vim.tbl_deep_extend('force', capabilities, { general = { positionEncodings = { 'utf-8', 'utf-16' } } })
         or capabilities,
       root_dir = function(buf, on_dir)
+        if vim.api.nvim_buf_get_name(buf):match('^diffview://') then
+          return
+        end
         if require('config.buffer').large(buf) then
           return
         end
