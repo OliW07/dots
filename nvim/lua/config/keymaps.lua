@@ -34,14 +34,14 @@ vim.keymap.set({ 'n', 'x' }, '<leader>xc', '"_c', { desc = 'Change without yank'
 vim.keymap.set('n', '<leader>w', '<cmd>w<CR>', { desc = 'Save buffer' })
 vim.keymap.set('n', '<leader>bd', '<cmd>bd<CR>', { desc = 'Delete buffer' })
 
-vim.keymap.set('n', '<leader>ff', function()
+vim.keymap.set('n', '<leader>fF', function()
   local dir = require('oil').get_current_dir()
   if not dir and vim.bo.buftype == '' and vim.api.nvim_buf_get_name(0) ~= '' then
     dir = vim.fn.expand '%:p:h'
   end
   require('telescope.builtin').find_files { cwd = dir or vim.fn.getcwd() }
-end, { desc = 'Find files in current directory' })
-vim.keymap.set('n', '<leader>fF', '<cmd>Telescope find_files<CR>', { desc = 'Find files in working directory' })
+end, { desc = 'Find files in working directory' })
+vim.keymap.set('n', '<leader>ff', '<cmd>Telescope find_files<CR>', { desc = 'Find files in current directory' })
 vim.keymap.set('n', '<leader>fg', '<cmd>Telescope live_grep<CR>', { desc = 'Live grep' })
 vim.keymap.set('n', '<leader>fb', '<cmd>Telescope buffers<CR>', { desc = 'Find buffers' })
 
