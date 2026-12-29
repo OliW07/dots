@@ -22,6 +22,8 @@
   },
   "plugins": [
     "-opencode.prompt.footer",
+    "-opencode.notifications",
+    "github:joelmoss/opencode-plugins#main::path:scoped-notifications",
     {
       "package": "opencode-vim",
       "options": {
