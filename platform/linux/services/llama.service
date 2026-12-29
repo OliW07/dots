@@ -1,0 +1,13 @@
+[Unit]
+Description=Local llama.cpp model router
+
+[Service]
+Type=exec
+UMask=0077
+WorkingDirectory=%h/Documents/dev/local-ai
+Environment=HF_HUB_CACHE=%h/Documents/dev/local-ai/.models/huggingface/hub
+ExecStartPre=/usr/bin/mkdir -p %h/Documents/dev/local-ai/.cache/prompts
+ExecStart=%h/Documents/dev/local-ai/llama.cpp/build/bin/llama-server \
+    --models-preset %h/.config/dots/platform/linux/llama/models.ini \
+    --cache-disk %h/Documents/dev/local-ai/.cache/prompts \
+    --models-max 1 --port 18473

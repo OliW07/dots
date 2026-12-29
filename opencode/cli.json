@@ -5,6 +5,10 @@
     "mode": "system"
   },
   "animations": false,
+  "attention": {
+    "notifications": true,
+    "sound": false
+  },
   "keybinds": {
     "session.interrupt": false,
     "command.palette.show": "<leader>p",
