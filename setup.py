@@ -45,7 +45,7 @@ def package_commands(root, system):
             ["sudo", "dnf", "-y", "copr", "enable", "sdegler/hyprland"],
             ["sudo", "dnf", "-y", "copr", "enable", "atim/starship"],
             ["sudo", "dnf", "-y", "copr", "enable", "komapro/nerd-fonts"],
-            ["sudo", "dnf", "-y", "install", *packages],
+            ["sudo", "dnf", "-y", "install", "--allowerasing", *packages],
         ]
 
     return [["brew", "install", "--adopt", *packages]]
