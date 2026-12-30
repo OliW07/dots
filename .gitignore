@@ -1,3 +1,4 @@
 /gh/hosts.yml
 *opencode/service.json
 *.log
+__pycache__
