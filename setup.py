@@ -41,14 +41,25 @@ def package_commands(root, system):
     packages += read_packages(platform_dir / system / "packages.txt")
 
     if system == "linux":
-        return [
+        commands = [
             ["sudo", "dnf", "-y", "copr", "enable", "sdegler/hyprland"],
             ["sudo", "dnf", "-y", "copr", "enable", "atim/starship"],
             ["sudo", "dnf", "-y", "copr", "enable", "komapro/nerd-fonts"],
             ["sudo", "dnf", "-y", "install", "--allowerasing", *packages],
         ]
+    else:
+        commands = [["brew", "install", "--adopt", *packages]]
 
-    return [["brew", "install", "--adopt", *packages]]
+    if system == "linux" and not (home / ".local/bin/zen").exists():
+        commands.append(
+            [
+                "bash",
+                "-c",
+                "curl -fsSL https://github.com/zen-browser/updates-server/raw/refs/heads/main/install.sh | bash",
+            ]
+        )
+
+    return commands
 
 
 def run(command, apply):
