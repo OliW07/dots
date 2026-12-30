@@ -63,17 +63,9 @@ function M.setup()
     'lua_ls',
     'rust_analyzer',
     'pyright',
-    'ts_ls',
-    'jsonls',
-    'yamlls',
-    'html',
-    'cssls',
     'bashls',
-    'marksman',
     'clangd',
-    'tailwindcss',
     'biome',
-    'eslint',
   }
   vim.lsp.config('lua_ls', { settings = { Lua = { completion = { callSnippet = 'Replace' } } } })
   vim.lsp.config('yamlls', { settings = { yaml = { format = { enable = false } } } })
@@ -112,8 +104,9 @@ function M.setup()
     local config = vim.lsp.config[name]
     local root_dir, markers, required = config.root_dir, config.root_markers, config.workspace_required
     vim.lsp.config(name, {
-      capabilities = name == 'clangd' and vim.tbl_deep_extend('force', capabilities, { general = { positionEncodings = { 'utf-8', 'utf-16' } } })
-        or capabilities,
+      capabilities = name == 'clangd' and
+          vim.tbl_deep_extend('force', capabilities, { general = { positionEncodings = { 'utf-8', 'utf-16' } } })
+          or capabilities,
       root_dir = function(buf, on_dir)
         if vim.api.nvim_buf_get_name(buf):match '^diffview://' then
           return
@@ -144,4 +137,5 @@ function M.setup()
   end
   vim.lsp.enable(names)
 end
+
 return M
