@@ -42,6 +42,7 @@ def package_commands(root, system):
 
     if system == "linux":
         return [
+            ["sudo", "dnf", "-y", "copr", "enable", "sdegler/hyprland"],
             ["sudo", "dnf", "-y", "copr", "enable", "atim/starship"],
             ["sudo", "dnf", "-y", "copr", "enable", "komapro/nerd-fonts"],
             ["sudo", "dnf", "-y", "install", *packages],
