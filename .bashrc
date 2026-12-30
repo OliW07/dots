@@ -28,5 +28,7 @@ case "$OSTYPE" in
     ;;
 esac
 
+export PATH="$HOME/.opencode/bin:$PATH"
+
 export EDITOR="nvim"
 export VISUAL="nvim"

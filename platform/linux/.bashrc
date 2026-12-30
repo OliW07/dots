@@ -1,6 +1,5 @@
 #!/bin/bash
 
-export PATH="$HOME/.opencode/bin:$PATH"
 # Steam Wayland compatibility
 export SDL_VIDEODRIVER='wayland,x11'
 
