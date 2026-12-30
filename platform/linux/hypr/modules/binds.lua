@@ -1,7 +1,7 @@
 local terminal    = "kitty"
 local fileManager = "nautilus"
 local menu        = "noctalia msg panel-toggle launcher"
-local browser     = "env MOZ_ENABLE_WAYLAND=1 zen"
+local browser     = 'env MOZ_ENABLE_WAYLAND=1 "$HOME/.local/bin/zen"'
 local lockscreen  = '"$HOME/.local/bin/hyprlock-once"'
 local clipboard   = "noctalia msg panel-toggle clipboard"
 
