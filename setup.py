@@ -59,6 +59,11 @@ def package_commands(root, system):
             ]
         )
 
+    if not (home / ".opencode/bin/opencode").exists() and not shutil.which("opencode"):
+        commands.append(
+            ["bash", "-c", "curl -fsSL https://opencode.ai/v2/install | bash"]
+        )
+
     return commands
 
 
