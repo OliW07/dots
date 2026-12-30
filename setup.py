@@ -106,8 +106,6 @@ def get_linux_links(root):
 
     for path in (platform / "noctalia/applications").glob("*.desktop"):
         links[str(path)] = ".local/share/applications/" + path.name
-    for path in (platform / ".bashrc.d").glob("*.sh"):
-        links[str(path)] = ".bashrc.d/" + path.name
     for version in ("gtk-3.0", "gtk-4.0"):
         for path in (platform / "gtk" / version).glob("*"):
             if path.is_file():
