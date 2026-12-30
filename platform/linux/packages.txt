@@ -53,3 +53,4 @@ golang
 cargo
 ShellCheck
 python3-ruff
+nodejs-bash-language-server
