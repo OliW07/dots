@@ -194,7 +194,6 @@ def setup_systemctl():
         ],
         args.apply,
     )
-    run(["hyprctl", "reload"], args.apply)
 
 
 def setup_darwin_wallpaper():
