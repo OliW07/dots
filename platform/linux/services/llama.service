@@ -6,7 +6,7 @@ Type=exec
 UMask=0077
 WorkingDirectory=%h/Documents/dev/local-ai
 Environment=HF_HUB_CACHE=%h/Documents/dev/local-ai/.models/huggingface/hub
-ExecStartPre=/usr/bin/mkdir -p .cache/prompts/light .cache/prompts/balanced .cache/prompts/large .cache/prompts/quality .cache/prompts/max
+ExecStartPre=/usr/bin/mkdir -p .cache/prompts/light .cache/prompts/balanced .cache/prompts/quality .cache/prompts/max
 ExecStart=%h/Documents/dev/local-ai/llama.cpp/build/bin/llama-server \
     --models-preset %h/.config/dots/platform/linux/llama/models.ini \
-    --models-max 1 --port 18473
+    --models-max 1 --port 9931
