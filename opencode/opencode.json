@@ -5,42 +5,10 @@
       "name": "Local AI",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "http://127.0.0.1:18473/v1"
+        "baseURL": "http://127.0.0.1:9931/v1"
       },
       "models": {
-        "qwen4-max": {
-          "modelID": "qwen4-max",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 65536,
-            "output": 32768
-          }
-        },
-        "qwen4-quality": {
-          "modelID": "qwen4-quality",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 32768,
-            "output": 16384
-          }
-        },
-        "qwen4-balanced": {
+       "qwen4-balanced": {
           "modelID": "qwen4-balanced",
           "capabilities": {
             "tools": true,
@@ -56,23 +24,7 @@
             "output": 16384
           }
         },
-        "qwen4-large": {
-          "modelID": "qwen4-large",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 131072,
-            "output": 16384
-          }
-        },
-        "qwen4-light": {
+       "qwen4-light": {
           "modelID": "qwen4-light",
           "capabilities": {
             "tools": true,
