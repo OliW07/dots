@@ -20,15 +20,16 @@ done
 unset rc
 
 case "$OSTYPE" in
-    darwin*)
-        . "$HOME/.config/dots/platform/darwin/.bashrc"
+darwin*)
+    . "$HOME/.config/dots/platform/darwin/.bashrc"
     ;;
-    linux*)
-        . "$HOME/.config/dots/platform/linux/.bashrc"
+linux*)
+    . "$HOME/.config/dots/platform/linux/.bashrc"
     ;;
 esac
 
 export PATH="$HOME/.opencode/bin:$PATH"
+export LLAMA_CACHE="$HOME/dev/local-ai/.cache"
 
 export EDITOR="nvim"
 export VISUAL="nvim"
