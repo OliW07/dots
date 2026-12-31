@@ -91,7 +91,6 @@ def get_linux_links(root):
         "hypr-suspend-lock",
         "lock-and-suspend",
         "lid-watcher",
-        "power-mode",
         "screenshot",
         "brigh-notify",
         "vol-notify",

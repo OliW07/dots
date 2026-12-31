@@ -157,10 +157,3 @@ action = "shutdown"
 shortcut = "5"
 countdown_seconds = 5
 variant = "destructive"
-
-[[shell.session.actions]]
-action = "command"
-command = '"$HOME/.local/bin/power-mode" menu'
-label = "Power modes"
-glyph = "battery-charging"
-shortcut = "6"

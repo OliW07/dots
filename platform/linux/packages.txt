@@ -30,7 +30,7 @@ wireplumber
 pavucontrol
 gnome-control-center
 nm-connection-editor
-tlp
+power-profiles-daemon
 
 # Fonts
 jetbrainsmono-nerd-font
