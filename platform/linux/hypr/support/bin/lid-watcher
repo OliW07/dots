@@ -1,17 +1,54 @@
 #!/bin/bash
+set -euo pipefail
 shopt -s nullglob
+
+LAPTOP_MONITOR="eDP-1"
 lid_states=(/proc/acpi/button/lid/*/state)
-if [[ ! -r "${lid_states[0]}" ]]; then
+[[ -r "${lid_states[0]:-}" ]] || {
     echo "lid-watcher: no readable ACPI lid state in /proc/acpi/button/lid" >&2
     exit 1
-fi
-read -r _ last_state < "${lid_states[0]}" || exit 1
+}
+lid_file="${lid_states[0]}"
+
+is_caffeinated() {
+    busctl --system --json=short call org.freedesktop.login1 /org/freedesktop/login1 \
+        org.freedesktop.login1.Manager ListInhibitors 2>/dev/null | jq -e \
+        '.data[0][] | select(.[1] == "noctalia" and .[2] == "Caffeine" and .[3] == "block")' \
+        >/dev/null
+}
+
+dpms_builtin() {
+    hyprctl dispatch "hl.dsp.dpms({ action = \"$1\", monitor = \"$LAPTOP_MONITOR\" })" >/dev/null
+}
+
+wait_for_lock() {
+    "$HOME/.local/bin/hyprlock-once" --immediate-render --no-fade-in &
+    for _ in {1..50}; do
+        hyprctl -j locked | jq -e '.locked == true' >/dev/null && return 0
+        sleep 0.1
+    done
+    return 1
+}
+
+read -r _ last_state < "$lid_file"
 
 while true; do
-    read -r _ state < "${lid_states[0]}" || exit 1
-    if [ "$state" = "closed" ] && [ "$last_state" != "closed" ]; then
-        "$HOME/.local/bin/lock-and-suspend"
+    read -r _ state < "$lid_file"
+    if [ "$state" != "$last_state" ]; then
+        # Record before slow work so transitions during it are handled next loop.
+        last_state="$state"
+        if [ "$state" = "closed" ]; then
+            if is_caffeinated; then
+                if wait_for_lock; then
+                    read -r _ current < "$lid_file"
+                    [ "$current" = "closed" ] && dpms_builtin off
+                fi
+            else
+                "$HOME/.local/bin/lock-and-suspend" --lid-guard
+            fi
+        elif [ "$state" = "open" ]; then
+            dpms_builtin on
+        fi
     fi
-    last_state="$state"
     sleep 1
 done

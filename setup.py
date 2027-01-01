@@ -117,6 +117,27 @@ def get_linux_links(root):
     return links
 
 
+def setup_linux_logind(apply):
+    # systemd-logind runs with ProtectHome=yes, so it cannot read a symlink
+    # pointing into /home. Install a copy instead of symlinking the source.
+    source = root / "system/logind.conf"
+    target = Path("/etc/systemd/logind.conf.d/10-dots-lid.conf")
+    if (
+        target.is_file()
+        and not target.is_symlink()
+        and target.read_bytes() == source.read_bytes()
+    ):
+        return
+    if apply:
+        run(
+            ["sudo", "install", "-D", "-m", "0644", str(source), str(target)],
+            apply=True,
+        )
+        run(["sudo", "systemctl", "reload", "systemd-logind.service"], apply=True)
+    else:
+        print(f"install {source} -> {target}")
+
+
 def get_darwin_links(root):
     links = {
         ".bash_profile": ".bash_profile",
@@ -213,6 +234,8 @@ for command in package_commands(root, system):
 if not args.deps_only:
     # Check all links before changing any of them.
     create_symlinks()
+    if system == "linux":
+        setup_linux_logind(args.apply)
     if args.apply:
         create_symlinks(apply=True)
     if system == "darwin":
