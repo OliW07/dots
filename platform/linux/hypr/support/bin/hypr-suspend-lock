@@ -1,3 +1,16 @@
 #!/bin/sh
 # Pre-suspend hook for hypridle (before_sleep_cmd).
 "$HOME/.local/bin/hyprlock-once" --immediate-render --no-fade-in &
+
+# Wait briefly for the lock to become active so suspend doesn't race past it.
+if command -v hyprctl >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
+    i=0
+    while [ "$i" -lt 50 ]; do
+        if hyprctl -j locked 2>/dev/null | jq -e '.locked == true' >/dev/null; then
+            exit 0
+        fi
+        i=$((i + 1))
+        sleep 0.1
+    done
+    logger -t hypr-suspend-lock 'Lock was not confirmed before sleep'
+fi
