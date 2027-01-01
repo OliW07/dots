@@ -13,6 +13,12 @@ for _ in {1..50}; do
             '.data[0][] | select(.[1] == "noctalia" and .[2] == "Caffeine" and .[3] == "block")' >/dev/null; then
             exit 0
         fi
+        # Lid-close callers pass --lid-guard: cancel suspend if reopened while locking.
+        if [[ "${1:-}" == "--lid-guard" ]]; then
+            current=""
+            read -r _ current < /proc/acpi/button/lid/*/state
+            [[ "$current" = "closed" ]] || exit 0
+        fi
         systemctl suspend
         exit $?
     fi
