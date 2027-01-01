@@ -20,8 +20,8 @@
             ]
           },
           "limit": {
-            "context": 65536,
-            "output": 16384
+            "context": 81920,
+            "output": 32768
           }
         },
        "qwen4-light": {
